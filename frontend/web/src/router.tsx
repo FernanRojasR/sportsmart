@@ -11,6 +11,7 @@ const Pronostico = lazy(() => import("@/pages/Pronostico"));
 const Factores = lazy(() => import("@/pages/Factores"));
 const Asociacion = lazy(() => import("@/pages/Asociacion"));
 const Relaciones = lazy(() => import("@/pages/Relaciones"));
+const Opiniones = lazy(() => import("@/pages/Opiniones"));
 const NoEncontrada = lazy(() => import("@/pages/NoEncontrada"));
 
 export const router = createBrowserRouter([
@@ -26,6 +27,7 @@ export const router = createBrowserRouter([
       { path: "ventas/factores", element: <Factores /> },
       { path: "productos/asociacion", element: <Asociacion /> },
       { path: "productos/relaciones", element: <Relaciones /> },
+      { path: "opiniones", element: <Opiniones /> },
       { path: "*", element: <NoEncontrada /> },
     ],
   },

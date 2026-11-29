@@ -179,3 +179,34 @@ export interface Grafos {
   nodos: NodoGrafo[];
   aristas: { origen: string; destino: string; pedidos: number }[];
 }
+
+export interface Tema { aspecto: string; menciones: number; negativas: number; positivas: number; neutras: number; pct_negativas: number; ejemplos_negativos: string[]; ejemplos_positivos: string[] }
+
+export interface ResumenTextos {
+  datos: { opiniones: number; con_comentario: number; textos_distintos: number; puntuacion_media: number };
+  sentimiento: { modelo: string; f1_macro: number; f1_negativo: number; f1_positivo: number; exactitud: number; referencia_f1_macro: number; referencia_nombre: string; entrenamiento: number; prueba: number;
+    textos_distintos_entrenamiento: number; textos_distintos_prueba: number; textos_compartidos: number; meta_f1: number; cumple_meta: boolean; advertencia: string };
+  distribucion: Record<"Positivo" | "Neutro" | "Negativo" | "Mixto", number>;
+  estrellas: Record<string, number>;
+  temas: Tema[];
+  temas_nmf: { tema: number; terminos: string[]; aspecto: string; opiniones: number }[];
+  terminos_por_puntuacion: Record<string, { termino: string; peso: number }[]>;
+  coocurrencias: { a: string; b: string; veces: number; pmi: number }[];
+  tendencia: { meses: string[]; negativas_pct: number[]; por_aspecto: Record<string, (number | null)[]> };
+  reclamos_atencion: Record<string, number>;
+  aspecto_mas_negativo: string;
+  ejemplos: Record<"Positivo" | "Negativo" | "Mixto", string>;
+  version: string;
+}
+
+export interface AnalisisTexto {
+  sentimiento: "Positivo" | "Negativo" | "Neutro" | "Mixto";
+  puntaje: number;
+  clausulas: { texto: string; probabilidad_positivo: number; sentimiento: string; aspectos: string[] }[];
+  aspectos: Record<string, { sentimiento: string; puntaje: number }>;
+  resaltado: { inicio: number; fin: number; tipo: "positivo" | "negativo" | "aspecto"; aspecto: string | null }[];
+  terminos_clave: { termino: string; peso: number }[];
+  version: string;
+  id_log?: number;
+  ms: number;
+}

@@ -107,7 +107,7 @@ export function DataTable<T>({ datos, columnas, etiqueta, buscar, filtros, alCli
                   const ord = h.column.getIsSorted();
                   const puede = h.column.getCanSort();
                   return (
-                    <th key={h.id} scope="col" style={{ width: meta?.ancho }} aria-sort={ord === "asc" ? "ascending" : ord === "desc" ? "descending" : undefined} className={cn("h-10 px-3 text-overline overline whitespace-nowrap text-ink-500", meta?.derecha ? "text-right" : "text-left")}>
+                    <th key={h.id} scope="col" style={{ width: meta?.ancho }} aria-sort={ord === "asc" ? "ascending" : ord === "desc" ? "descending" : undefined} className={cn("h-10 px-3 text-overline rotulo whitespace-nowrap text-ink-500", meta?.derecha ? "text-right" : "text-left")}>
                       {puede ? (
                         <button onClick={h.column.getToggleSortingHandler()} className={cn("inline-flex items-center gap-1 hover:text-ink-900", meta?.derecha && "flex-row-reverse")}>
                           {flexRender(h.column.columnDef.header, h.getContext())}

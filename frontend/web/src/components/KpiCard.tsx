@@ -21,7 +21,7 @@ export function KpiCard({ etiqueta, valor, contexto, delta, ayuda, enlace, acent
   const contenido = (
     <>
       {acento ? <span aria-hidden className="absolute inset-x-0 top-0 h-1 rounded-t-lg" style={{ background: acento }} /> : null}
-      <div className="flex items-center text-overline overline text-ink-500">
+      <div className="flex items-center text-overline rotulo text-ink-500">
         {ayuda ? <Ayuda texto={ayuda}>{etiqueta}</Ayuda> : etiqueta}
       </div>
       {cargando ? (

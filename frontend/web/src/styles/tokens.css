@@ -90,7 +90,7 @@
   ::selection { background: var(--color-primary-100); }
 }
 
-@utility overline {
+@utility rotulo {
   font-size: var(--text-overline);
   line-height: var(--text-overline--line-height);
   letter-spacing: 0.06em;

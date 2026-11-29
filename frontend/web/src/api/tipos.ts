@@ -40,3 +40,13 @@ export interface Alerta {
   detalle: string;
   enlace: string;
 }
+
+export interface Resumen {
+  kpis: { ventas: number; pedidos: number; compradores: number; registrados: number; pct_sin_compra: number; periodo: [string, string]; pronostico_90: number; variacion_90_pct: number };
+  ventas_mensuales: { mes: string; ventas: number }[];
+  pronostico_mensual: { mes: string; pronostico: number }[];
+  segmentos: { segmento: Segmento; clientes: number; pct_clientes: number; pct_ventas: number }[];
+  sentimiento: { Positivo: number; Neutro: number; Negativo: number; Mixto: number; aspecto_mas_negativo: string; con_comentario: number };
+  modelos: ResultadoTecnica[];
+  alertas: Alerta[];
+}

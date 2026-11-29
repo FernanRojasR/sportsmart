@@ -92,7 +92,7 @@ function TablaDatos({ datos }: { datos: DatosTabla }) {
     <div className="max-h-80 overflow-auto rounded-md border border-line-200">
       <table className="w-full text-body-sm">
         <thead className="sticky top-0 bg-surface-100">
-          <tr>{datos.columnas.map((c, i) => <th key={c} className={cn("px-3 py-2 text-overline overline text-ink-500", i === 0 ? "text-left" : "text-right")}>{c}</th>)}</tr>
+          <tr>{datos.columnas.map((c, i) => <th key={c} className={cn("px-3 py-2 text-overline rotulo text-ink-500", i === 0 ? "text-left" : "text-right")}>{c}</th>)}</tr>
         </thead>
         <tbody>
           {datos.filas.map((f, i) => (

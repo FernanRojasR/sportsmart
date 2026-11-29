@@ -43,7 +43,7 @@ export function Sidebar({ modo, abierto, cerrar }: Props) {
         const es = activo?.ruta === m.ruta;
         return (
           <div key={m.ruta}>
-            {nueva && !iconos ? <p className="mt-5 mb-1.5 px-3 text-overline overline text-ink-500">{m.seccion}</p> : null}
+            {nueva && !iconos ? <p className="mt-5 mb-1.5 px-3 text-overline rotulo text-ink-500">{m.seccion}</p> : null}
             {(nueva || sola) && iconos ? <div className="mx-3 my-3 border-t border-line-200" /> : null}
             {sola && !iconos ? <div className="mt-4" /> : null}
             <NavLink

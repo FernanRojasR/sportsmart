@@ -155,3 +155,14 @@ export interface Regresion {
   };
   predicciones: { producto_id: string; mes: string; categoria: string; subcategoria: string; ventas: number; prediccion: number }[];
 }
+
+export interface Regla { antecedente: string; consecuente: string; n_antecedente: number; soporte: number; confianza: number; lift: number; leverage: number; conviction: number; redundante: boolean }
+
+export interface Asociacion {
+  canastas: { pedidos: number; subcategorias: number; items_por_pedido: number; pct_multi_subcategoria: number };
+  nivel_producto: { productos: number; soporte_max_producto_pct: number; soporte_max_par_pct: number; pedidos_max_par: number };
+  comparacion: { soporte_min: number; algoritmo: string; conjuntos: number; segundos: number; memoria_mb: number; resultados_identicos: boolean }[];
+  reglas: { soporte_min: number; lift_min: number; confianza_min: number; total: number; no_redundantes: number; lift_max: number; lift_mediana: number };
+  validacion_temporal: { pedidos_entrenamiento: number; pedidos_prueba: number; reglas_entrenamiento: number; se_mantienen_lift: number; se_mantienen_soporte: number; correlacion_lift: number };
+  reglas_tabla: Regla[];
+}

@@ -6,6 +6,7 @@ import { AppShell } from "@/components/layout/AppShell";
 const Inicio = lazy(() => import("@/pages/Inicio"));
 const Segmentacion = lazy(() => import("@/pages/Segmentacion"));
 const Riesgo = lazy(() => import("@/pages/Riesgo"));
+const Ficha360 = lazy(() => import("@/pages/Ficha360"));
 const NoEncontrada = lazy(() => import("@/pages/NoEncontrada"));
 
 export const router = createBrowserRouter([
@@ -15,6 +16,8 @@ export const router = createBrowserRouter([
       { index: true, element: <Inicio /> },
       { path: "clientes/segmentos", element: <Segmentacion /> },
       { path: "clientes/riesgo", element: <Riesgo /> },
+      { path: "clientes", element: <Ficha360 /> },
+      { path: "clientes/:id", element: <Ficha360 /> },
       { path: "*", element: <NoEncontrada /> },
     ],
   },

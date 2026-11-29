@@ -17,7 +17,7 @@ VARIABLE_NEGOCIO = {
     "monetario_180d": "Gasto en los últimos 180 días", "ticket_medio": "Ticket promedio", "ticket_max": "Ticket máximo", "pct_retraso": "Entregas con retraso",
     "tasa_devolucion": "Tasa de devoluciones", "devoluciones": "Devoluciones", "reclamos": "Reclamos", "puntuacion_media": "Puntuación media de sus opiniones",
     "tasa_clic": "Clics en campañas", "tasa_apertura": "Apertura de correos", "campanias_recibidas": "Campañas recibidas", "pct_con_campania": "Pedidos con campaña",
-    "carritos_abandonados": "Carritos abandonados", "antiguedad": "Antigüedad como cliente (días)", "longitud": "Días entre su primera y última compra",
+    "carritos_abandonados": "Carritos abandonados", "antiguedad": "Días como cliente", "longitud": "Días entre primera y última compra",
     "intervalo_medio": "Días promedio entre compras", "dias_entrega_medio": "Días promedio de entrega", "n_subcategorias": "Subcategorías compradas", "edad": "Edad",
 }
 

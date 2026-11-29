@@ -102,3 +102,25 @@ export interface ResumenClasificacion {
 export interface ClienteRiesgo {
   cliente_id: string; probabilidad: number; nivel: Nivel; segmento: Segmento; departamento: string | null; motivo_principal: string | null; motivo_pp: number | null; clv: number; recencia: number;
 }
+
+export interface Oferta { antecedente: string; consecuente: string; confianza: number; lift: number; soporte: number }
+
+export interface FichaCliente {
+  perfil: { cliente_id: string; edad: number | null; genero: string | null; departamento: string | null; fecha_registro: string; canal_adquisicion: string | null; deporte_preferido: string | null;
+    segmento: Segmento | null; con_compras: boolean; atipico_dbscan: boolean | null; anios_cliente: number };
+  kpis: { pedidos: number | null; gasto: number | null; recencia: number | null; clv: number | null; ticket_medio: number | null };
+  activo: boolean;
+  riesgo: { probabilidad: number; nivel: Nivel; motivo: string | null } | null;
+  historial: { mes: string; pedidos: number; ventas: number }[];
+  subcategorias: { subcategoria: string; unidades: number; ultima: string }[];
+  ofertas: Oferta[];
+  opiniones: { fecha: string; puntuacion: number | null; comentario: string; sentimiento: string; puntaje: number; aspectos: string | null }[];
+  recomendacion: string;
+  siguiente: string;
+}
+
+export interface Prediccion {
+  base: number; probabilidad: number; nivel: Nivel; modelo: string; version: string; cliente_id: string; simulado: boolean; id_log?: number; ms: number;
+  contribuciones: { variable: string; valor: number | null; pp: number; logit: number }[];
+  otras: { n: number; pp: number };
+}

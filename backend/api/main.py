@@ -165,7 +165,8 @@ def _predecir(cliente_id: str, cambios: dict | None, registrar: bool, maximo: in
             _no_encontrado(cliente_id)
         raise HTTPException(422, "El modelo de abandono solo evalúa a compradores activos (con compras en los últimos 180 días).")
     e = m.explicador().explicar(f, maximo=maximo)
-    salida = {**e, "nivel": m.nivel(e["probabilidad"] / 100), "modelo": "XGBoost", "version": m.meta_abandono()["version"], "cliente_id": f.index[0], "simulado": bool(cambios)}
+    salida = {**e, "nivel": m.nivel(e["probabilidad"] / 100), "modelo": "XGBoost", "version": m.meta_abandono()["version"], "cliente_id": f.index[0], "simulado": bool(cambios),
+              "variables": d.limpiar({k: float(v) for k, v in f.iloc[0].items()})}
     ms = (time.perf_counter() - t0) * 1000
     if registrar:
         salida["id_log"] = auditoria.registrar("Abandono", salida["version"], "Simulación" if cambios else "Predicción", f.index[0],

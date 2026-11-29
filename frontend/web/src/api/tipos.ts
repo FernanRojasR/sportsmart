@@ -123,7 +123,22 @@ export interface Prediccion {
   base: number; probabilidad: number; nivel: Nivel; modelo: string; version: string; cliente_id: string; simulado: boolean; id_log?: number; ms: number;
   contribuciones: { variable: string; valor: number | null; pp: number; logit: number }[];
   otras: { n: number; pp: number };
+  variables: Record<string, number | null>;
 }
+
+export interface ExplicacionLime {
+  pesos: { variable: string; pp_por_desviacion: number; valor: number }[];
+  probabilidad_local: number; r2_local: number; muestras: number; probabilidad: number; nivel: Nivel; cliente_id: string; modelo: string; version: string; id_log?: number; ms: number;
+}
+
+export interface GlobalAbandono {
+  modelo: "clasificacion"; nombre: string; base_probabilidad: number; metodo: string;
+  importancia_global: Record<string, number>; importancia_nativa: Record<string, number>;
+  beeswarm: Record<string, { shap: number[]; valor: (number | null)[] }>;
+  rangos: Record<string, { min: number; "50%": number; max: number }>;
+}
+
+export interface GlobalRegresion { modelo: "regresion"; nombre: string; metodo: string; importancia: Record<string, number>; bloques: Record<string, number>; coeficientes: Record<string, number> }
 
 export interface MetricasSerie { mape_diario: number; mape_semanal: number; rmse_diario: number; mae_diario: number; r2_diario: number; error_total_pct: number }
 

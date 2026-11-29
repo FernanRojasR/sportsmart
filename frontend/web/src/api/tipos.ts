@@ -124,3 +124,21 @@ export interface Prediccion {
   contribuciones: { variable: string; valor: number | null; pp: number; logit: number }[];
   otras: { n: number; pp: number };
 }
+
+export interface MetricasSerie { mape_diario: number; mape_semanal: number; rmse_diario: number; mae_diario: number; r2_diario: number; error_total_pct: number }
+
+export interface Series {
+  serie: { dias: number; inicio: string; fin: string; ventas_total: number; dias_prueba: number; inicio_prueba: string };
+  descomposicion: { fuerza_estacional_semanal: number; fuerza_tendencia: number; indice_dia_semana: Record<string, number>; efecto_quincena: number };
+  prueba_6_meses: Record<string, MetricasSerie>;
+  mejor_modelo: string;
+  meta_mape_semanal: number;
+  cumple_meta: boolean;
+  pronostico_futuro: Record<string, { pronostico: number; limite_inferior_80: number; limite_superior_80: number; mismo_periodo_anio_anterior: number }>;
+  supuesto_campanias: string;
+  temporada_alta_2025: { inicio: string; dias: number; metricas: Record<string, MetricasSerie> };
+  curva_prueba: { fechas: string[]; real: number[] } & Record<string, number[] | string[]>;
+  ventas_mensuales: Record<string, number>;
+  pronostico: { fecha: string; pronostico: number; limite_inferior: number; limite_superior: number; descuento_campania_supuesto: number }[];
+  indice_mes: Record<string, number>;
+}

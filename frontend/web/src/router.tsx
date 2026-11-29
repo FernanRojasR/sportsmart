@@ -7,6 +7,7 @@ const Inicio = lazy(() => import("@/pages/Inicio"));
 const Segmentacion = lazy(() => import("@/pages/Segmentacion"));
 const Riesgo = lazy(() => import("@/pages/Riesgo"));
 const Ficha360 = lazy(() => import("@/pages/Ficha360"));
+const Pronostico = lazy(() => import("@/pages/Pronostico"));
 const NoEncontrada = lazy(() => import("@/pages/NoEncontrada"));
 
 export const router = createBrowserRouter([
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
       { path: "clientes/riesgo", element: <Riesgo /> },
       { path: "clientes", element: <Ficha360 /> },
       { path: "clientes/:id", element: <Ficha360 /> },
+      { path: "ventas/pronostico", element: <Pronostico /> },
       { path: "*", element: <NoEncontrada /> },
     ],
   },

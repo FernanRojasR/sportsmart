@@ -29,3 +29,10 @@ Thumbs.db
 .vscode/
 .idea/
 .env
+
+# Auditoría local de la API
+backend/data/
+
+# Frontend web
+node_modules/
+frontend/web/dist/

@@ -166,3 +166,16 @@ export interface Asociacion {
   validacion_temporal: { pedidos_entrenamiento: number; pedidos_prueba: number; reglas_entrenamiento: number; se_mantienen_lift: number; se_mantienen_soporte: number; correlacion_lift: number };
   reglas_tabla: Regla[];
 }
+
+export interface NodoGrafo { producto_id: string; grado: number; fuerza: number; pagerank: number; intermediacion: number; comunidad: number; categoria: string; subcategoria: string; nombre: string; precio_lista: number }
+
+export interface Grafos {
+  heterogeneo: { clientes: number; productos: number; aristas_compra: number; aristas_recomienda: number; pct_recomienda: number };
+  producto_producto: { umbral_pedidos: number; nodos: number; aristas: number; densidad: number; coef_agrupamiento: number };
+  comunidades: { n: number; modularidad: number; meta: number; estabilidad: { ari_medio: number }; referencia_azar: { modularidad_media: number; modularidad_max: number };
+    perfil: { comunidad: number; productos: number; subcategorias_principales: string[]; ingresos_pct: number; etiqueta: string }[] };
+  patrones_frecuentes: { patron: string; pedidos: number; soporte_pct: number; veces_sobre_azar: number }[];
+  clientes_relacionados: { vecino_comparte_deporte_pct: number; azar_comparte_deporte_pct: number };
+  nodos: NodoGrafo[];
+  aristas: { origen: string; destino: string; pedidos: number }[];
+}

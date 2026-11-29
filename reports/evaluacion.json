@@ -64,6 +64,32 @@
    "mejor_si": "mayor",
    "validacion": "Abril a setiembre de 2026, con hiperparámetros validados en el pasado",
    "supera_referencia": true
+  },
+  {
+   "tecnica": "Clasificación",
+   "modelo": "XGBoost, abandono a 180 días",
+   "metrica": "AUC",
+   "resultado": 0.795,
+   "meta": "> 0,75",
+   "cumple": true,
+   "referencia": 0.763,
+   "referencia_nombre": "Días sin comprar como puntaje",
+   "mejor_si": "mayor",
+   "validacion": "Validación cruzada de 5 pliegues (AUC 0,761); recall de abandono 0,716",
+   "supera_referencia": true
+  },
+  {
+   "tecnica": "Minería de textos",
+   "modelo": "TF-IDF + regresión logística",
+   "metrica": "F1 de sentimiento",
+   "resultado": 0.999,
+   "meta": "> 0,75",
+   "cumple": true,
+   "referencia": 0.463,
+   "referencia_nombre": "Clase mayoritaria",
+   "mejor_si": "mayor",
+   "validacion": "Prueba sin textos repetidos de entrenamiento (0 compartidos); resultado optimista por frases del generador",
+   "supera_referencia": true
   }
  ],
  "referencias": {
@@ -188,6 +214,16 @@
    "respuesta": "Solo aproximado: R² medio de 0,490, bajo la meta."
   },
   {
+   "n": "12",
+   "pregunta": "¿Qué clientes tienen mayor probabilidad de abandonar?",
+   "respuesta": "737 de 2271 compradores activos tienen riesgo alto (60 % o más); el principal motivo es el tiempo sin comprar."
+  },
+  {
+   "n": "13",
+   "pregunta": "¿Por qué el modelo predice el abandono?",
+   "respuesta": "SHAP muestra que pesan más los días sin comprar, las compras de los últimos 180 días y la antigüedad."
+  },
+  {
    "n": "14",
    "pregunta": "¿Qué productos, clientes o categorías están fuertemente conectados?",
    "respuesta": "Destacan los Tomatodos como conectores. Entre categorías, solo Calzado y Accesorios."
@@ -196,6 +232,21 @@
    "n": "15",
    "pregunta": "¿Qué comunidades o patrones pueden encontrarse?",
    "respuesta": "Tres comunidades: Running y fútbol (48,6 % de ingresos), Training y yoga (32,5 %) y Outdoor (13,1 %)."
+  },
+  {
+   "n": "16",
+   "pregunta": "¿Qué temas aparecen con mayor frecuencia en los comentarios?",
+   "respuesta": "Entrega, calidad, atención, precio y talla; el aspecto con más menciones negativas es Entrega."
+  },
+  {
+   "n": "17",
+   "pregunta": "¿Qué términos están relacionados?",
+   "respuesta": "Los que forman frases fijas, por ejemplo «cambio» con «lento», «cambio» con «proceso»."
+  },
+  {
+   "n": "18",
+   "pregunta": "¿Qué características tienen las opiniones de los clientes?",
+   "respuesta": "78,8 % son positivas; las negativas se concentran en entregas y calidad."
   }
  ]
 }

@@ -82,6 +82,16 @@ def tabla_resultados(r: dict, ref: dict) -> list[dict]:
         {"tecnica": "Grafos", "modelo": "Louvain sobre producto-producto", "metrica": "Modularidad", "resultado": co["modularidad"], "meta": "> 0,3", "cumple": co["modularidad"] > .3, "referencia": co["referencia_azar"]["modularidad_media"], "referencia_nombre": "Compras al azar", "mejor_si": "mayor", "validacion": f"ARI de {numero(co['estabilidad']['ari_medio'], 3)} entre semillas"},
         {"tecnica": "Regresión", "modelo": f"{v['mejor_modelo']}, por producto y mes", "metrica": "R²", "resultado": mv["r2"], "meta": "> 0,6", "cumple": mv["r2"] > .6, "referencia": v["modelos"][REF_REGRESION]["r2"], "referencia_nombre": "Promedio móvil 3 meses", "mejor_si": "mayor", "validacion": "Abril a setiembre de 2026, con hiperparámetros validados en el pasado"},
     ]
+    if "clasificacion" in r:
+        cl = r["clasificacion"]; mc = cl["modelos"][cl["desplegado"]]
+        filas.append({"tecnica": "Clasificación", "modelo": f"{cl['desplegado']}, abandono a 180 días", "metrica": "AUC", "resultado": mc["auc"], "meta": "> 0,75", "cumple": mc["auc"] > .75,
+                      "referencia": cl["referencia"]["auc"], "referencia_nombre": cl["referencia"]["nombre"], "mejor_si": "mayor",
+                      "validacion": f"Validación cruzada de 5 pliegues (AUC {numero(mc['auc_validacion'], 3)}); recall de abandono {numero(mc['recall'], 3)}"})
+    if "textos" in r:
+        tx = r["textos"]["sentimiento"]
+        filas.append({"tecnica": "Minería de textos", "modelo": "TF-IDF + regresión logística", "metrica": "F1 de sentimiento", "resultado": tx["f1_macro"], "meta": "> 0,75", "cumple": tx["f1_macro"] > .75,
+                      "referencia": tx["referencia_f1_macro"], "referencia_nombre": tx["referencia_nombre"], "mejor_si": "mayor",
+                      "validacion": f"Prueba sin textos repetidos de entrenamiento ({tx['textos_compartidos']} compartidos); resultado optimista por frases del generador"})
     for f in filas:
         f["supera_referencia"] = f["resultado"] > f["referencia"] if f["mejor_si"] == "mayor" else f["resultado"] < f["referencia"]
     return filas
@@ -110,8 +120,13 @@ def respuestas(r: dict) -> list[dict]:
         {"n": "9", "pregunta": "¿Qué productos presentan comportamientos similares?", "respuesta": "Dos grupos débiles de alta y baja rotación; ABC/XYZ resulta más útil."},
         {"n": "10", "pregunta": "¿Cuál será el volumen de ventas esperado?", "respuesta": f"Por producto y mes, con R² de {numero(v['modelos'][v['mejor_modelo']]['r2'], 3)}; el error total mensual es de {pct(v['total_mensual']['wape_pct'])}."},
         {"n": "11", "pregunta": "¿Cuánto gastará un cliente?", "respuesta": f"Solo aproximado: R² medio de {numero(reg['valor_cliente']['modelos']['Random Forest']['r2_medio'], 3)}, bajo la meta."},
+        *([{"n": "12", "pregunta": "¿Qué clientes tienen mayor probabilidad de abandonar?", "respuesta": f"{r['clasificacion']['puntuacion']['alto']} de {r['clasificacion']['puntuacion']['clientes']} compradores activos tienen riesgo alto (60 % o más); el principal motivo es el tiempo sin comprar."},
+            {"n": "13", "pregunta": "¿Por qué el modelo predice el abandono?", "respuesta": "SHAP muestra que pesan más los días sin comprar, las compras de los últimos 180 días y la antigüedad."}] if "clasificacion" in r else []),
         {"n": "14", "pregunta": "¿Qué productos, clientes o categorías están fuertemente conectados?", "respuesta": "Destacan los Tomatodos como conectores. Entre categorías, solo Calzado y Accesorios."},
         {"n": "15", "pregunta": "¿Qué comunidades o patrones pueden encontrarse?", "respuesta": f"Tres comunidades: Running y fútbol ({numero(co[0]['ingresos_pct'])} % de ingresos), Training y yoga ({numero(co[1]['ingresos_pct'])} %) y Outdoor ({numero(co[2]['ingresos_pct'])} %)."},
+        *([{"n": "16", "pregunta": "¿Qué temas aparecen con mayor frecuencia en los comentarios?", "respuesta": f"Entrega, calidad, atención, precio y talla; el aspecto con más menciones negativas es {r['textos']['aspecto_mas_negativo']}."},
+            {"n": "17", "pregunta": "¿Qué términos están relacionados?", "respuesta": "Los que forman frases fijas, por ejemplo " + ", ".join(f"«{c['a']}» con «{c['b']}»" for c in r["textos"]["coocurrencias"][:2]) + "."},
+            {"n": "18", "pregunta": "¿Qué características tienen las opiniones de los clientes?", "respuesta": f"{numero(100 * r['textos']['distribucion']['Positivo'] / r['textos']['datos']['con_comentario'])} % son positivas; las negativas se concentran en entregas y calidad."}] if "textos" in r else []),
     ]
 
 
@@ -119,7 +134,9 @@ KPIS = [("Asociación", "V2 Ticket promedio; M2 Conversión de campañas; M3 Car
         ("Clustering", "C1 Activación; M1 CTR; M2 Conversión", "Campañas distintas por segmento"),
         ("Series temporales", "V1 Crecimiento; I1, I2 e I3 Quiebres y excesos", "Compras anticipadas para la temporada alta"),
         ("Grafos", "M3 Carritos abandonados; V2 Ticket promedio", "Recomendaciones por comunidad deportiva"),
-        ("Regresión", "I1 e I3 Quiebres y excesos", "Estimar la demanda de cada producto")]
+        ("Regresión", "I1 e I3 Quiebres y excesos", "Estimar la demanda de cada producto"),
+        ("Clasificación", "C2 Retención anual; C3 Inactividad a 180 días", "Campañas de retención para clientes con riesgo alto"),
+        ("Minería de textos", "P1 Devoluciones; P2 Reclamos; P4 Puntuación media", "Corregir las causas de insatisfacción más citadas")]
 
 
 def _valor(f: dict) -> tuple[str, str]:
@@ -135,7 +152,7 @@ def _ic(v: list[float], d: int = 3) -> str:
 
 def markdown(res: dict, r: dict) -> str:
     t = res["resultados"]; b = res["bootstrap"]
-    s = ["# Evaluación comparativa — SportSmart Perú", "", "Fase CRISP-DM: **Evaluación**. Cubre las técnicas de las semanas 10 y 13. Este documento se genera con `python -m src.evaluation.comparacion` a partir de los reportes de cada técnica.", "", "## 1. Resumen", "",
+    s = ["# Evaluación comparativa — SportSmart Perú", "", "Fase CRISP-DM: **Evaluación**. Cubre las técnicas de las semanas 10, 13 y 16. Este documento se genera con `python -m src.evaluation.comparacion` a partir de los reportes de cada técnica.", "", "## 1. Resumen", "",
          f"**{sum(f['cumple'] for f in t)} de {len(t)} técnicas** cumplen su meta y **{sum(f['supera_referencia'] for f in t)} de {len(t)}** superan a su referencia simple. {len(res['no_alcanzadas'])} análisis complementarios no alcanzan el nivel esperado y se reportan en la sección 4.", "", "> Los datos son simulados: estos resultados evalúan el método y reflejan patrones incorporados al generar el dataset. No demuestran un impacto real en el negocio.", "",
          "## 2. Resultados frente a metas y referencias", "", "| Técnica | Modelo elegido | Métrica | Resultado | Meta | ¿Cumple? | Referencia simple | Valor de referencia | Validación |", "|---|---|---|---|---|---|---|---|---|"]
     for f in t:
@@ -158,7 +175,7 @@ def markdown(res: dict, r: dict) -> str:
     s += ["", "### Regresión", "", "| Modelo | R² de validación | R² de prueba | RMSE (S/) | WAPE (%) |", "|---|---|---|---|---|"]
     for m, x in v["modelos"].items():
         s.append(f"| {m}{' (elegido)' if m == v['mejor_modelo'] else ''} | {numero(x['r2_validacion'], 3) if 'r2_validacion' in x else '—'} | {numero(x['r2'], 3)} | {numero(x['rmse'])} | {numero(x['wape_pct'])} |")
-    s += ["", "El modelo se eligió por su resultado de validación. Ridge, Lasso y la regresión múltiple obtienen un R² de prueba algo mayor, con diferencias pequeñas.", "", "## 6. Respuestas a las preguntas de negocio", "", "La numeración corresponde a `docs/00_proyecto/idea_proyecto.md`. Las preguntas 12, 13, 16, 17 y 18 se abordan en la semana 16.", "", "| N.° | Pregunta | Respuesta |", "|---|---|---|"]
+    s += ["", "El modelo se eligió por su resultado de validación. Ridge, Lasso y la regresión múltiple obtienen un R² de prueba algo mayor, con diferencias pequeñas.", "", "## 6. Respuestas a las preguntas de negocio", "", "La numeración corresponde a `docs/00_proyecto/idea_proyecto.md`. Las preguntas 12, 13 y 16 a 18 se agregaron en la semana 16.", "", "| N.° | Pregunta | Respuesta |", "|---|---|---|"]
     s += [f"| {x['n']} | {x['pregunta']} | {x['respuesta']} |" for x in res["respuestas"]]
     s += ["", "## 7. Relación con los KPIs de negocio", "", "Los modelos ofrecen herramientas para mejorar estos indicadores. Con datos simulados no se puede medir su efecto real.", "", "| Técnica | KPIs relacionados | Uso propuesto |", "|---|---|---|"]
     s += [f"| {a_} | {b_} | {c_} |" for a_, b_, c_ in KPIS]
@@ -172,6 +189,7 @@ def evaluar(r: dict, items: pd.DataFrame, clientes: pd.DataFrame, pred: pd.DataF
 
 def main() -> dict:
     r = {n: leer(n) for n in ("asociacion", "clustering", "series", "grafos", "regresion")}
+    r.update({n: leer(n) for n in ("clasificacion", "textos") if (REPORTS / f"{n}.json").exists()})
     items = pd.read_csv(PROCESSED / "ventas_items.csv", usecols=["pedido_id", "subcategoria", "pedido_valido"])
     res = evaluar(r, items, pd.read_csv(PROCESSED / "clientes_variables.csv"), pd.read_csv(REPORTS / "predicciones_regresion.csv"), pd.read_csv(PROCESSED / "panel_producto_mes.csv"))
     (REPORTS / "evaluacion.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=lambda x: bool(x) if isinstance(x, np.bool_) else float(x)), encoding="utf-8")

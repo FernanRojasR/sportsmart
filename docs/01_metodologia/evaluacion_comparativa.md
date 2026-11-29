@@ -1,10 +1,10 @@
 # Evaluación comparativa — SportSmart Perú
 
-Fase CRISP-DM: **Evaluación**. Cubre las técnicas de las semanas 10 y 13. Este documento se genera con `python -m src.evaluation.comparacion` a partir de los reportes de cada técnica.
+Fase CRISP-DM: **Evaluación**. Cubre las técnicas de las semanas 10, 13 y 16. Este documento se genera con `python -m src.evaluation.comparacion` a partir de los reportes de cada técnica.
 
 ## 1. Resumen
 
-**5 de 5 técnicas** cumplen su meta y **5 de 5** superan a su referencia simple. 3 análisis complementarios no alcanzan el nivel esperado y se reportan en la sección 4.
+**7 de 7 técnicas** cumplen su meta y **7 de 7** superan a su referencia simple. 3 análisis complementarios no alcanzan el nivel esperado y se reportan en la sección 4.
 
 > Los datos son simulados: estos resultados evalúan el método y reflejan patrones incorporados al generar el dataset. No demuestran un impacto real en el negocio.
 
@@ -17,6 +17,8 @@ Fase CRISP-DM: **Evaluación**. Cubre las técnicas de las semanas 10 y 13. Este
 | Series temporales | Prophet con calendario y campañas | MAPE semanal (%) | 5,78 | < 15 % | Sí | Mismo día hace 52 semanas | 9,14 | Últimos 6 meses, 4 orígenes y temporada alta 2025 |
 | Grafos | Louvain sobre producto-producto | Modularidad | 0,356 | > 0,3 | Sí | Compras al azar | 0,169 | ARI de 0,963 entre semillas |
 | Regresión | XGBoost, por producto y mes | R² | 0,735 | > 0,6 | Sí | Promedio móvil 3 meses | 0,643 | Abril a setiembre de 2026, con hiperparámetros validados en el pasado |
+| Clasificación | XGBoost, abandono a 180 días | AUC | 0,795 | > 0,75 | Sí | Días sin comprar como puntaje | 0,763 | Validación cruzada de 5 pliegues (AUC 0,761); recall de abandono 0,716 |
+| Minería de textos | TF-IDF + regresión logística | F1 de sentimiento | 0,999 | > 0,75 | Sí | Clase mayoritaria | 0,463 | Prueba sin textos repetidos de entrenamiento (0 compartidos); resultado optimista por frases del generador |
 
 ## 3. ¿La mejora sobre la referencia es real?
 
@@ -93,7 +95,7 @@ El modelo se eligió por su resultado de validación. Ridge, Lasso y la regresi�
 
 ## 6. Respuestas a las preguntas de negocio
 
-La numeración corresponde a `docs/00_proyecto/idea_proyecto.md`. Las preguntas 12, 13, 16, 17 y 18 se abordan en la semana 16.
+La numeración corresponde a `docs/00_proyecto/idea_proyecto.md`. Las preguntas 12, 13 y 16 a 18 se agregaron en la semana 16.
 
 | N.° | Pregunta | Respuesta |
 |---|---|---|
@@ -108,8 +110,13 @@ La numeración corresponde a `docs/00_proyecto/idea_proyecto.md`. Las preguntas 
 | 9 | ¿Qué productos presentan comportamientos similares? | Dos grupos débiles de alta y baja rotación; ABC/XYZ resulta más útil. |
 | 10 | ¿Cuál será el volumen de ventas esperado? | Por producto y mes, con R² de 0,735; el error total mensual es de 5,8 %. |
 | 11 | ¿Cuánto gastará un cliente? | Solo aproximado: R² medio de 0,490, bajo la meta. |
+| 12 | ¿Qué clientes tienen mayor probabilidad de abandonar? | 737 de 2271 compradores activos tienen riesgo alto (60 % o más); el principal motivo es el tiempo sin comprar. |
+| 13 | ¿Por qué el modelo predice el abandono? | SHAP muestra que pesan más los días sin comprar, las compras de los últimos 180 días y la antigüedad. |
 | 14 | ¿Qué productos, clientes o categorías están fuertemente conectados? | Destacan los Tomatodos como conectores. Entre categorías, solo Calzado y Accesorios. |
 | 15 | ¿Qué comunidades o patrones pueden encontrarse? | Tres comunidades: Running y fútbol (48,6 % de ingresos), Training y yoga (32,5 %) y Outdoor (13,1 %). |
+| 16 | ¿Qué temas aparecen con mayor frecuencia en los comentarios? | Entrega, calidad, atención, precio y talla; el aspecto con más menciones negativas es Entrega. |
+| 17 | ¿Qué términos están relacionados? | Los que forman frases fijas, por ejemplo «cambio» con «lento», «cambio» con «proceso». |
+| 18 | ¿Qué características tienen las opiniones de los clientes? | 78,8 % son positivas; las negativas se concentran en entregas y calidad. |
 
 ## 7. Relación con los KPIs de negocio
 
@@ -122,3 +129,5 @@ Los modelos ofrecen herramientas para mejorar estos indicadores. Con datos simul
 | Series temporales | V1 Crecimiento; I1, I2 e I3 Quiebres y excesos | Compras anticipadas para la temporada alta |
 | Grafos | M3 Carritos abandonados; V2 Ticket promedio | Recomendaciones por comunidad deportiva |
 | Regresión | I1 e I3 Quiebres y excesos | Estimar la demanda de cada producto |
+| Clasificación | C2 Retención anual; C3 Inactividad a 180 días | Campañas de retención para clientes con riesgo alto |
+| Minería de textos | P1 Devoluciones; P2 Reclamos; P4 Puntuación media | Corregir las causas de insatisfacción más citadas |

@@ -1,0 +1,79 @@
+[
+ {
+  "tecnica": "Asociación",
+  "modelo": "FP-Growth, por subcategoría",
+  "version": "1.0",
+  "fecha": "2026-09-30",
+  "datos": "ventas_items.csv",
+  "huella": "4e64850cccd7",
+  "metrica": "Reglas con lift > 1,5 y soporte ≥ 1 %",
+  "resultado": 58,
+  "estado": "En producción"
+ },
+ {
+  "tecnica": "Clustering",
+  "modelo": "K-Means sobre RFM, 3 segmentos",
+  "version": "1.0",
+  "fecha": "2026-09-30",
+  "datos": "clientes_variables.csv",
+  "huella": "13d9f6c61907",
+  "metrica": "Silhouette",
+  "resultado": 0.412,
+  "estado": "En producción"
+ },
+ {
+  "tecnica": "Series temporales",
+  "modelo": "Prophet con calendario y campañas",
+  "version": "1.0",
+  "fecha": "2026-09-30",
+  "datos": "serie_diaria.csv",
+  "huella": "99c00f32e761",
+  "metrica": "MAPE semanal (%)",
+  "resultado": 5.78,
+  "estado": "En producción"
+ },
+ {
+  "tecnica": "Grafos",
+  "modelo": "Louvain sobre producto-producto",
+  "version": "1.0",
+  "fecha": "2026-09-30",
+  "datos": "ventas_items.csv",
+  "huella": "4e64850cccd7",
+  "metrica": "Modularidad",
+  "resultado": 0.356,
+  "estado": "En producción"
+ },
+ {
+  "tecnica": "Regresión",
+  "modelo": "XGBoost, por producto y mes",
+  "version": "1.0",
+  "fecha": "2026-09-30",
+  "datos": "panel_producto_mes.csv",
+  "huella": "7ad4180d3919",
+  "metrica": "R²",
+  "resultado": 0.735,
+  "estado": "En producción"
+ },
+ {
+  "tecnica": "Clasificación",
+  "modelo": "XGBoost, abandono a 180 días",
+  "version": "1.0",
+  "fecha": "2026-09-30",
+  "datos": "abandono_dataset.csv",
+  "huella": "27d39cef0834",
+  "metrica": "AUC",
+  "resultado": 0.795,
+  "estado": "En producción"
+ },
+ {
+  "tecnica": "Minería de textos",
+  "modelo": "TF-IDF + regresión logística",
+  "version": "1.0",
+  "fecha": "2026-09-30",
+  "datos": "opiniones.csv",
+  "huella": "4c5a450e2304",
+  "metrica": "F1 de sentimiento",
+  "resultado": 0.999,
+  "estado": "En producción"
+ }
+]

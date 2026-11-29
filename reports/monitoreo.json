@@ -1,0 +1,279 @@
+{
+ "modelo": "Abandono",
+ "version": "1.0",
+ "ventana": {
+  "referencia": "Entrenamiento (corte 2026-04-04)",
+  "actual": "Compradores activos al 2026-09-30",
+  "filas_referencia": 2529,
+  "filas_actual": 2271
+ },
+ "umbrales": {
+  "psi_vigilar": 0.1,
+  "psi_reentrenar": 0.25,
+  "auc_reentrenar": 0.7
+ },
+ "estado_general": "Vigilar",
+ "motivo": "Cambiaron variables de menor influencia (tasa_apertura, campanias_recibidas, pct_con_campania); las predicciones y el AUC se mantienen",
+ "variables_con_drift": 3,
+ "variables_total": 17,
+ "variables": [
+  {
+   "variable": "tasa_apertura",
+   "psi": 0.3748,
+   "media_entrenamiento": 0.262,
+   "media_actual": 0.222,
+   "estado": "Reentrenar"
+  },
+  {
+   "variable": "campanias_recibidas",
+   "psi": 0.2494,
+   "media_entrenamiento": 3.955,
+   "media_actual": 3.124,
+   "estado": "Vigilar"
+  },
+  {
+   "variable": "pct_con_campania",
+   "psi": 0.1993,
+   "media_entrenamiento": 0.229,
+   "media_actual": 0.137,
+   "estado": "Vigilar"
+  },
+  {
+   "variable": "tasa_clic",
+   "psi": 0.0626,
+   "media_entrenamiento": 0.092,
+   "media_actual": 0.075,
+   "estado": "Estable"
+  },
+  {
+   "variable": "pct_retraso",
+   "psi": 0.0328,
+   "media_entrenamiento": 0.114,
+   "media_actual": 0.101,
+   "estado": "Estable"
+  },
+  {
+   "variable": "recencia",
+   "psi": 0.0318,
+   "media_entrenamiento": 59.724,
+   "media_actual": 59.708,
+   "estado": "Estable"
+  },
+  {
+   "variable": "intervalo_medio",
+   "psi": 0.0123,
+   "media_entrenamiento": 49.125,
+   "media_actual": 51.066,
+   "estado": "Estable"
+  },
+  {
+   "variable": "ticket_medio",
+   "psi": 0.0113,
+   "media_entrenamiento": 227.385,
+   "media_actual": 231.064,
+   "estado": "Estable"
+  },
+  {
+   "variable": "ticket_max",
+   "psi": 0.0109,
+   "media_entrenamiento": 431.805,
+   "media_actual": 446.137,
+   "estado": "Estable"
+  },
+  {
+   "variable": "longitud",
+   "psi": 0.0106,
+   "media_entrenamiento": 288.348,
+   "media_actual": 318.321,
+   "estado": "Estable"
+  },
+  {
+   "variable": "puntuacion_media",
+   "psi": 0.0085,
+   "media_entrenamiento": 3.916,
+   "media_actual": 3.918,
+   "estado": "Estable"
+  },
+  {
+   "variable": "dias_entrega_medio",
+   "psi": 0.0079,
+   "media_entrenamiento": 3.347,
+   "media_actual": 3.287,
+   "estado": "Estable"
+  },
+  {
+   "variable": "frecuencia_180d",
+   "psi": 0.0075,
+   "media_entrenamiento": 4.083,
+   "media_actual": 3.727,
+   "estado": "Estable"
+  },
+  {
+   "variable": "n_subcategorias",
+   "psi": 0.0064,
+   "media_entrenamiento": 5.864,
+   "media_actual": 6.122,
+   "estado": "Estable"
+  },
+  {
+   "variable": "antiguedad",
+   "psi": 0.0048,
+   "media_entrenamiento": 437.531,
+   "media_actual": 456.897,
+   "estado": "Estable"
+  },
+  {
+   "variable": "devoluciones",
+   "psi": 0.0043,
+   "media_entrenamiento": 1.028,
+   "media_actual": 1.153,
+   "estado": "Estable"
+  },
+  {
+   "variable": "edad",
+   "psi": 0.0015,
+   "media_entrenamiento": 31.372,
+   "media_actual": 31.232,
+   "estado": "Estable"
+  }
+ ],
+ "prediccion": {
+  "psi": 0.0188,
+  "estado": "Estable",
+  "media_referencia_pct": 46.9,
+  "media_actual_pct": 46.6
+ },
+ "desempeno": [
+  {
+   "corte": "2025-01",
+   "clientes": 2271,
+   "auc": 0.786,
+   "tasa_abandono_pct": 42.1,
+   "probabilidad_media_pct": 44.0,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2025-02",
+   "clientes": 2302,
+   "auc": 0.769,
+   "tasa_abandono_pct": 43.7,
+   "probabilidad_media_pct": 44.3,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2025-03",
+   "clientes": 2328,
+   "auc": 0.774,
+   "tasa_abandono_pct": 45.0,
+   "probabilidad_media_pct": 46.2,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2025-04",
+   "clientes": 2395,
+   "auc": 0.769,
+   "tasa_abandono_pct": 46.5,
+   "probabilidad_media_pct": 47.0,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2025-05",
+   "clientes": 2401,
+   "auc": 0.771,
+   "tasa_abandono_pct": 47.0,
+   "probabilidad_media_pct": 49.1,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2025-06",
+   "clientes": 2360,
+   "auc": 0.776,
+   "tasa_abandono_pct": 46.2,
+   "probabilidad_media_pct": 50.0,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2025-07",
+   "clientes": 2300,
+   "auc": 0.773,
+   "tasa_abandono_pct": 43.9,
+   "probabilidad_media_pct": 49.8,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2025-08",
+   "clientes": 2317,
+   "auc": 0.769,
+   "tasa_abandono_pct": 43.2,
+   "probabilidad_media_pct": 47.9,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2025-09",
+   "clientes": 2283,
+   "auc": 0.775,
+   "tasa_abandono_pct": 41.7,
+   "probabilidad_media_pct": 48.0,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2025-10",
+   "clientes": 2242,
+   "auc": 0.76,
+   "tasa_abandono_pct": 39.8,
+   "probabilidad_media_pct": 47.9,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2025-11",
+   "clientes": 2267,
+   "auc": 0.769,
+   "tasa_abandono_pct": 39.2,
+   "probabilidad_media_pct": 47.6,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2025-12",
+   "clientes": 2331,
+   "auc": 0.801,
+   "tasa_abandono_pct": 39.3,
+   "probabilidad_media_pct": 45.8,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2026-01",
+   "clientes": 2448,
+   "auc": 0.788,
+   "tasa_abandono_pct": 42.4,
+   "probabilidad_media_pct": 44.4,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2026-02",
+   "clientes": 2453,
+   "auc": 0.795,
+   "tasa_abandono_pct": 43.1,
+   "probabilidad_media_pct": 44.3,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2026-03",
+   "clientes": 2469,
+   "auc": 0.799,
+   "tasa_abandono_pct": 44.1,
+   "probabilidad_media_pct": 46.3,
+   "en_entrenamiento": false
+  },
+  {
+   "corte": "2026-04",
+   "clientes": 2519,
+   "auc": 0.81,
+   "tasa_abandono_pct": 46.4,
+   "probabilidad_media_pct": 46.7,
+   "en_entrenamiento": true
+  }
+ ],
+ "auc_ultimo_corte": 0.799,
+ "corte_ultimo": "2026-03",
+ "ultimo_entrenamiento": "2026-09-30"
+}

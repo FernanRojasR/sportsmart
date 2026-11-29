@@ -9,6 +9,7 @@ import { Topbar } from "./Topbar";
 import { CommandSearch } from "../CommandSearch";
 import { EsqueletoPagina } from "../Avisos";
 import { Boton } from "../ui";
+import { ProveedorRecorrido } from "../RecorridoDemo";
 
 function useAncho() {
   const [w, setW] = useState(() => window.innerWidth);
@@ -62,6 +63,7 @@ export function AppShell() {
   }, [pathname]);
 
   return (
+    <ProveedorRecorrido>
     <div className="flex min-h-screen bg-surface-100">
       <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-md focus:bg-white focus:px-3 focus:py-2">Saltar al contenido</a>
       {modo !== "cajon" ? <Sidebar modo={modo} /> : <Sidebar modo="cajon" abierto={cajon} cerrar={() => setCajon(false)} />}
@@ -77,5 +79,6 @@ export function AppShell() {
       </div>
       <CommandSearch abierto={buscador} cerrar={() => setBuscador(false)} />
     </div>
+    </ProveedorRecorrido>
   );
 }

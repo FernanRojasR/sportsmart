@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import type { EChartsOption } from "echarts";
-import { AlertTriangle, CheckCircle2, ChevronRight, OctagonAlert } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronRight, OctagonAlert, Presentation } from "lucide-react";
+import { useRecorrido } from "@/components/RecorridoDemo";
 import { useApi } from "@/api/hooks";
 import type { Alerta, Resumen } from "@/api/tipos";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -9,7 +10,7 @@ import { FilaKpi, KpiCard } from "@/components/KpiCard";
 import { ChartCard } from "@/components/ChartCard";
 import { EsqueletoPagina, ErrorState } from "@/components/Avisos";
 import { Cumple, SegmentBadge } from "@/components/Insignias";
-import { Tarjeta, TituloTarjeta } from "@/components/ui";
+import { Boton, Tarjeta, TituloTarjeta } from "@/components/ui";
 import { Grafico } from "@/charts/Grafico";
 import { COLORS, SEGMENTO_COLOR, filaTooltip } from "@/charts/theme";
 import { entero, fecha, mes, mesCorto, numero, pct, soles, solesCorto, solesEje } from "@/lib/format";
@@ -32,10 +33,12 @@ export default function Inicio() {
 function Contenido({ d }: { d: Resumen }) {
   const k = d.kpis;
   const navegar = useNavigate();
+  const recorrido = useRecorrido();
   const sinCompra = Math.round(k.registrados * k.pct_sin_compra / 100);
   return (
     <>
-      <PageHeader titulo="Resumen de SportSmart" pregunta={`${saludo()}. Esto es lo más importante de clientes, ventas y modelos al ${fecha(FECHA_CORTE)}.`} />
+      <PageHeader titulo="Resumen de SportSmart" pregunta={`${saludo()}. Esto es lo más importante de clientes, ventas y modelos al ${fecha(FECHA_CORTE)}.`}
+        acciones={!recorrido.activo ? <Boton variante="primario" onClick={recorrido.iniciar}><Presentation className="size-4" aria-hidden /> Ver recorrido de demo</Boton> : undefined} />
       <FilaKpi>
         <KpiCard etiqueta="Ventas válidas" valor={solesCorto(k.ventas)} contexto={`${mes(k.periodo[0].slice(0, 7))} a ${mes(k.periodo[1].slice(0, 7))}`} enlace="/ventas/pronostico" />
         <KpiCard etiqueta="Pedidos válidos" valor={entero(k.pedidos)} contexto={`Ticket promedio ${soles(k.ventas / k.pedidos)}`} />

@@ -35,7 +35,7 @@ export function Topbar({ abrirBuscador, abrirMenu, conMenu }: { abrirBuscador: (
         <span className="flex-1 truncate">Buscar cliente: C00112</span>
         <kbd className="hidden rounded border border-line-200 bg-white px-1.5 py-0.5 font-sans text-[11px] font-semibold text-ink-500 sm:inline">{esMac ? "⌘" : "Ctrl"} K</kbd>
       </button>
-      <div className="hidden shrink-0 items-center gap-3 text-caption text-ink-500 lg:flex">
+      <div className="hidden shrink-0 items-center gap-3 text-caption text-ink-500 xl:flex">
         <span className="tabular">Datos al {fecha(meta.data?.fecha_corte ?? FECHA_CORTE)}</span>
         <span aria-hidden className="text-line-300">|</span>
         <span className="font-mono">Modelos v{meta.data?.version_modelos ?? "1.0"}</span>

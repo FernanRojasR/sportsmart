@@ -1,4 +1,4 @@
-import * as echarts from "echarts";
+import { echarts } from "./echarts";
 
 /** Colores de los gráficos: los mismos de src/data/estilo_graficos.py y de los tokens CSS. */
 export const COLORS = {

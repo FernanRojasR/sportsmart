@@ -43,9 +43,9 @@ export function Sidebar({ modo, abierto, cerrar }: Props) {
         const es = activo?.ruta === m.ruta;
         return (
           <div key={m.ruta}>
-            {nueva && !iconos ? <p className="mt-5 mb-1.5 px-3 text-overline rotulo text-ink-500">{m.seccion}</p> : null}
-            {(nueva || sola) && iconos ? <div className="mx-3 my-3 border-t border-line-200" /> : null}
-            {sola && !iconos ? <div className="mt-4" /> : null}
+            {nueva && !iconos ? <p className="mt-3.5 mb-1 px-3 text-overline rotulo text-ink-500">{m.seccion}</p> : null}
+            {(nueva || sola) && iconos ? <div className="mx-3 my-2 border-t border-line-200" /> : null}
+            {sola && !iconos ? <div className="mt-3" /> : null}
             <NavLink
               to={m.ruta}
               end
@@ -53,7 +53,7 @@ export function Sidebar({ modo, abierto, cerrar }: Props) {
               title={iconos ? m.titulo : undefined}
               aria-current={es ? "page" : undefined}
               className={cn(
-                "relative flex h-10 items-center gap-3 rounded-md px-3 text-body-sm font-medium transition-colors duration-[120ms]",
+                "relative flex h-9 items-center gap-3 rounded-md px-3 text-body-sm font-medium transition-colors duration-[120ms]",
                 iconos && "justify-center px-0",
                 es ? "bg-primary-50 text-primary-700" : "text-ink-700 hover:bg-surface-100 hover:text-ink-900",
               )}
@@ -69,7 +69,7 @@ export function Sidebar({ modo, abierto, cerrar }: Props) {
   );
 
   const pie = !iconos ? (
-    <div className="border-t border-line-200 px-6 py-4 text-caption text-ink-500">
+    <div className="border-t border-line-200 px-6 py-3 text-caption text-ink-500">
       <p className="font-semibold text-ink-700">Proyecto académico</p>
       <p>UNMSM · FISI · Minería de Datos</p>
     </div>

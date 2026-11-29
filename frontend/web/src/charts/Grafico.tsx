@@ -1,8 +1,9 @@
 import { useContext, useMemo } from "react";
-import ReactECharts from "echarts-for-react";
+import ReactEChartsCore from "echarts-for-react/lib/core";
 import type { EChartsOption } from "echarts";
 import type { ECharts } from "echarts";
 import "./theme";
+import { echarts } from "./echarts";
 import { reducirMovimiento } from "./theme";
 import { ChartCardContexto } from "@/components/ChartCard";
 
@@ -22,7 +23,8 @@ export function Grafico({ opcion, alto = 300, etiqueta, eventos, className }: Pr
   const opt = useMemo<EChartsOption>(() => ({ animation: !sinMovimiento, animationDuration: 400, animationEasing: "cubicOut", ...opcion }), [opcion, sinMovimiento]);
   return (
     <div role="img" aria-label={etiqueta} className={className}>
-      <ReactECharts
+      <ReactEChartsCore
+        echarts={echarts}
         option={opt}
         theme="sportsmart"
         notMerge

@@ -235,3 +235,16 @@ export interface Evaluacion {
   no_alcanzadas: { analisis: string; resultado: string; referencia_meta: string; causa: string; decision: string }[];
   respuestas: { n: string; pregunta: string; respuesta: string }[];
 }
+
+export interface Monitoreo {
+  modelo: string; version: string;
+  ventana: { referencia: string; actual: string; filas_referencia: number; filas_actual: number };
+  umbrales: { psi_vigilar: number; psi_reentrenar: number; auc_reentrenar: number };
+  estado_general: "Estable" | "Vigilar" | "Reentrenar"; motivo: string; variables_con_drift: number; variables_total: number;
+  variables: { variable: string; psi: number; media_entrenamiento: number; media_actual: number; estado: string }[];
+  prediccion: { psi: number; estado: string; media_referencia_pct: number; media_actual_pct: number };
+  desempeno: { corte: string; clientes: number; auc: number; tasa_abandono_pct: number; probabilidad_media_pct: number; en_entrenamiento: boolean }[];
+  auc_ultimo_corte: number; corte_ultimo: string; ultimo_entrenamiento: string;
+  registro: { tecnica: string; modelo: string; version: string; fecha: string; datos: string | null; huella: string | null; metrica: string; resultado: number; estado: string }[];
+  importancia: string[];
+}

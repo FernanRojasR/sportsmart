@@ -20,7 +20,7 @@ import { cn } from "@/lib/cn";
 
 function saludo() {
   const h = new Date().getHours();
-  return h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches";
+  return h < 5 ? "Buenas noches" : h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches";
 }
 
 export default function Inicio() {

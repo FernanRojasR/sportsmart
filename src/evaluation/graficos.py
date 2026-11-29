@@ -68,11 +68,11 @@ def regresion_factores_detalle(reg: dict, carpeta: Path = FIGURES) -> Path:
 
 def evaluacion_comparativa(ev: dict, carpeta: Path = FIGURES) -> Path:
     """Un panel por técnica: modelo elegido frente a la referencia simple y la meta."""
-    metas = {"Asociación": 1, "Clustering": .4, "Series temporales": 15, "Grafos": .3, "Regresión": .6}
-    metricas = {"Asociación": "Reglas (lift > 1,5)", "Clustering": "Silhouette", "Series temporales": "MAPE semanal (%)", "Grafos": "Modularidad", "Regresión": "R²"}
+    metas = {"Asociación": 1, "Clustering": .4, "Series temporales": 15, "Grafos": .3, "Regresión": .6, "Clasificación": .75, "Minería de textos": .75}
+    metricas = {"Asociación": "Reglas (lift > 1,5)", "Clustering": "Silhouette", "Series temporales": "MAPE semanal (%)", "Grafos": "Modularidad", "Regresión": "R²", "Clasificación": "AUC", "Minería de textos": "F1 de sentimiento"}
     ic = {"Series temporales": (ev["bootstrap"]["series"]["mape_modelo_ic95"], ev["bootstrap"]["series"]["mape_referencia_ic95"]), "Regresión": (ev["bootstrap"]["regresion"]["r2_modelo_ic95"], ev["bootstrap"]["regresion"]["r2_referencia_ic95"])}
     filas = ev["resultados"]
-    fig, axes = plt.subplots(1, len(filas), figsize=(13.5, 4.3))
+    fig, axes = plt.subplots(1, len(filas), figsize=(2.7 * len(filas), 4.3))
     for ax, f in zip(axes, filas):
         t = f["tecnica"]; d = 0 if t == "Asociación" else 2 if t == "Series temporales" else 3
         vals = [f["resultado"], f["referencia"]]
@@ -87,7 +87,9 @@ def evaluacion_comparativa(ev: dict, carpeta: Path = FIGURES) -> Path:
             ax.text(x, alto + tope * .02, numero(v, d), ha="center", va="bottom", fontsize=10, color=TINTA, fontweight="bold" if x == 0 else "normal")
         ax.set_ylim(0, tope); ax.set_xlim(-.55, 1.55); ax.set_xticks([0, 1], ["Modelo", "Referencia"]); ax.set_yticks([]); ax.grid(False)
         ax.set_title(f"{t}\n{metricas[t]}\nMeta: {f['meta']}" + (" (menor es mejor)" if f["mejor_si"] == "menor" else ""), fontsize=10.5)
-    fig.suptitle("Las cinco técnicas cumplen su meta y superan a su referencia simple", x=.01, ha="left", fontsize=13, fontweight="bold", color=TINTA)
+    n = len(filas); nombre = {5: "cinco", 6: "seis", 7: "siete"}.get(n, str(n))
+    cumplen = all(f["cumple"] and f["supera_referencia"] for f in filas)
+    fig.suptitle(f"Las {nombre} técnicas cumplen su meta y superan a su referencia simple" if cumplen else "Resultado de cada técnica frente a su meta y su referencia simple", x=.01, ha="left", fontsize=13, fontweight="bold", color=TINTA)
     fig.text(.01, .005, "Barras verticales: intervalo de confianza de 95 % por remuestreo. Línea discontinua: meta de cada técnica. Datos simulados.", fontsize=8.5, color=TINTA_2)
     return _guardar(fig, carpeta, "evaluacion_comparativa")
 

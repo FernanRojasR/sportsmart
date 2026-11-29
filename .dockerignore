@@ -4,3 +4,8 @@ venv
 __pycache__
 .ipynb_checkpoints
 docs/03_presentaciones
+node_modules
+frontend/web/dist
+frontend/web/public/respaldo
+backend/data
+.pytest_cache

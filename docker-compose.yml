@@ -17,9 +17,18 @@ services:
       - .:/app
     command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token=''
 
-  # Se habilita cuando exista backend/api (FastAPI)
-  # api:
-  #   build: .
-  #   ports:
-  #     - "8000:8000"
-  #   command: uvicorn backend.api.main:app --host 0.0.0.0 --port 8000
+  # Aplicación web + API en producción: http://localhost:8000 (documentación de la API en /docs)
+  web:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - WORKERS=2
+    volumes:
+      - auditoria:/app/datos     # el registro de auditoría sobrevive a los reinicios
+    restart: unless-stopped
+
+volumes:
+  auditoria:

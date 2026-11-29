@@ -65,8 +65,8 @@ sportsmart/
 │   ├── explainability/
 │   └── monitoring/
 │
-├── backend/                 ← API (api/, services/, models/)
-├── frontend/                ← dashboard
+├── backend/                 ← API FastAPI (api/, services/, models/)
+├── frontend/                ← web/ (React, aplicación final) y app.py (prototipo Streamlit)
 ├── tests/                   ← ✅ test_datos.py
 │
 ├── docs/
@@ -77,7 +77,7 @@ sportsmart/
 │   └── 04_arquitectura/     ← arquitectura de la plataforma
 │
 ├── reports/                 ← ✅ eda.json + figures/
-└── deployment/
+└── deployment/              ← Dockerfile de producción y guía de despliegue
 ```
 
 Cada carpeta tiene un `README.md` que explica qué va dentro.
@@ -92,6 +92,8 @@ python -m src.pipeline --sin-datos  # solo EDA + diccionario con los CSV actuale
 pytest -q                           # pruebas de integridad de datos
 jupyter lab                         # abrir notebooks/
 streamlit run frontend/app.py       # primer prototipo del dashboard
+uvicorn backend.api.main:app --port 8000          # API (http://localhost:8000/docs)
+cd frontend/web && npm ci && npm run dev          # aplicación web en http://localhost:5173
 ```
 
 Con Docker:
@@ -99,6 +101,7 @@ Con Docker:
 ```bash
 docker compose run --rm pipeline    # pipeline
 docker compose up notebooks         # Jupyter en http://localhost:8888
+docker compose up --build web       # aplicación web + API en http://localhost:8000
 ```
 
 ## 📅 Avance por entregas

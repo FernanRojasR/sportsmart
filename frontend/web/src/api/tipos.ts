@@ -50,3 +50,26 @@ export interface Resumen {
   modelos: ResultadoTecnica[];
   alertas: Alerta[];
 }
+
+export interface PerfilSegmento {
+  segmento: Segmento; clientes: number; recencia: number; frecuencia: number; monetario: number; longitud: number; ticket_medio: number; clv: number;
+  ventas: number; clv_total: number; pct_retraso: number; activos_180d: number; pct_clientes: number; pct_ventas: number; edad: number; n_subcategorias: number;
+}
+
+export interface MetricasCluster { silhouette: number; davies_bouldin: number; calinski_harabasz: number; grupos: number; ruido_pct: number }
+
+export interface Segmentos {
+  clientes: number;
+  perfil_segmentos: PerfilSegmento[];
+  comparacion: Record<string, MetricasCluster>;
+  atipicos_dbscan: { clientes: number; monetario_mediana: number; monetario_mediana_resto: number; frecuencia_mediana: number; frecuencia_mediana_resto: number; pct_ventas: number };
+  pca: { varianza_2d_pct: number; x: number[]; y: number[]; segmento: Segmento[] };
+  meta_silhouette: number;
+  estabilidad_k3: { ari_medio_semillas: number; ari_medio_submuestras: number; ari_min_submuestras: number };
+}
+
+export interface FilaClienteSegmento {
+  cliente_id: string; segmento: Segmento; recencia: number; frecuencia: number; monetario: number; clv: number; atipico_dbscan: boolean; nivel: Nivel | null; probabilidad: number | null;
+}
+
+export interface Pagina<T> { total: number; pagina: number; tam: number; filas: T[] }

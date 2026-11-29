@@ -88,7 +88,7 @@ ORDEN_CLIENTES = {"cliente_id", "recencia", "frecuencia", "monetario", "clv", "p
 
 
 @app.get("/api/segmentos/clientes")
-def clientes_segmento(segmento: str | None = None, q: str | None = None, atipico: bool | None = None, pagina: int = Query(1, ge=1), tam: int = Query(10, ge=1, le=100),
+def clientes_segmento(segmento: str | None = None, q: str | None = None, atipico: bool | None = None, pagina: int = Query(1, ge=1), tam: int = Query(10, ge=1, le=10000),
                       orden: str = "monetario", desc: bool = True):
     c = d.clientes(); c = c[c.con_compras]
     if segmento:

@@ -1,0 +1,821 @@
+{
+ "datos": {
+  "opiniones": 22911,
+  "con_comentario": 21766,
+  "textos_distintos": 797,
+  "puntuacion_media": 3.94
+ },
+ "sentimiento": {
+  "modelo": "TF-IDF (1-2 gramas) + regresión logística",
+  "f1_macro": 0.999,
+  "f1_negativo": 0.999,
+  "f1_positivo": 1.0,
+  "exactitud": 1.0,
+  "referencia_f1_macro": 0.463,
+  "referencia_nombre": "Clase mayoritaria",
+  "entrenamiento": 13563,
+  "prueba": 3733,
+  "textos_distintos_entrenamiento": 213,
+  "textos_distintos_prueba": 72,
+  "textos_compartidos": 0,
+  "meta_f1": 0.75,
+  "cumple_meta": true,
+  "advertencia": "Resultado optimista: los 797 comentarios distintos combinan unas pocas frases base del generador; con textos reales se espera un F1 menor."
+ },
+ "distribucion": {
+  "Positivo": 17147,
+  "Neutro": 0,
+  "Negativo": 3557,
+  "Mixto": 1062
+ },
+ "estrellas": {
+  "1": 361,
+  "2": 1601,
+  "3": 4678,
+  "4": 8719,
+  "5": 7537
+ },
+ "temas": [
+  {
+   "aspecto": "Entrega",
+   "menciones": 8414,
+   "negativas": 2029,
+   "positivas": 6190,
+   "neutras": 195,
+   "pct_negativas": 24.1,
+   "ejemplos_negativos": [
+    "El courier no respetó la fecha.",
+    "La caja llegó dañada.",
+    "El pedido llegó con retraso.",
+    "El envío a provincia cuesta demasiado."
+   ],
+   "ejemplos_positivos": [
+    "Llegó antes de lo esperado.",
+    "Llegó en perfecto estado.",
+    "El envío fue rápido.",
+    "El envío fue rápido. Vale lo que cuesta."
+   ]
+  },
+  {
+   "aspecto": "Calidad",
+   "menciones": 6509,
+   "negativas": 1728,
+   "positivas": 4687,
+   "neutras": 94,
+   "pct_negativas": 26.5,
+   "ejemplos_negativos": [
+    "La suela se despegó pronto.",
+    "El color no coincide con la foto.",
+    "La costura se descosió a la semana.",
+    "Muy caro para la calidad."
+   ],
+   "ejemplos_positivos": [
+    "La calidad de la tela es excelente.",
+    "El material se siente premium.",
+    "Las zapatillas son muy cómodas.",
+    "El material se siente premium. La atención por WhatsApp fue muy amable."
+   ]
+  },
+  {
+   "aspecto": "Atención",
+   "menciones": 6643,
+   "negativas": 862,
+   "positivas": 5746,
+   "neutras": 35,
+   "pct_negativas": 13.0,
+   "ejemplos_negativos": [
+    "Nadie respondió mis mensajes.",
+    "La atención al cliente fue deficiente.",
+    "El proceso de cambio de talla fue lento.",
+    "La atención al cliente fue deficiente. La costura se descosió a la semana."
+   ],
+   "ejemplos_positivos": [
+    "La atención por WhatsApp fue muy amable.",
+    "Resolvieron mi consulta rápido.",
+    "La atención por WhatsApp fue muy amable. Buen precio con el descuento.",
+    "Resolvieron mi consulta rápido. Resolvieron mi consulta rápido."
+   ]
+  },
+  {
+   "aspecto": "Precio",
+   "menciones": 6640,
+   "negativas": 851,
+   "positivas": 5747,
+   "neutras": 42,
+   "pct_negativas": 12.8,
+   "ejemplos_negativos": [
+    "Muy caro para la calidad.",
+    "El envío a provincia cuesta demasiado.",
+    "El envío a provincia cuesta demasiado, pero el courier no respetó la fecha.",
+    "Muy caro para la calidad, pero el color no coincide con la foto."
+   ],
+   "ejemplos_positivos": [
+    "Buen precio con el descuento.",
+    "Vale lo que cuesta.",
+    "La atención por WhatsApp fue muy amable. Buen precio con el descuento.",
+    "Vale lo que cuesta. Resolvieron mi consulta rápido."
+   ]
+  },
+  {
+   "aspecto": "Talla",
+   "menciones": 2499,
+   "negativas": 769,
+   "positivas": 1718,
+   "neutras": 12,
+   "pct_negativas": 30.8,
+   "ejemplos_negativos": [
+    "La talla vino más pequeña de lo indicado.",
+    "El proceso de cambio de talla fue lento.",
+    "La talla vino más pequeña de lo indicado. La talla vino más pequeña de lo indicado.",
+    "La suela se despegó pronto. La talla vino más pequeña de lo indicado."
+   ],
+   "ejemplos_positivos": [
+    "Me quedó perfecta la talla.",
+    "Me quedó perfecta la talla. Resolvieron mi consulta rápido.",
+    "Me quedó perfecta la talla. Vale lo que cuesta.",
+    "La atención por WhatsApp fue muy amable. Me quedó perfecta la talla."
+   ]
+  }
+ ],
+ "temas_nmf": [
+  {
+   "tema": 6,
+   "terminos": [
+    "perfecta",
+    "quedo",
+    "talla",
+    "calidad",
+    "excelente",
+    "tela"
+   ],
+   "aspecto": "Calidad",
+   "opiniones": 6197
+  },
+  {
+   "tema": 4,
+   "terminos": [
+    "llego",
+    "perfecto",
+    "estado",
+    "esperado",
+    "danada",
+    "caja"
+   ],
+   "aspecto": "Entrega",
+   "opiniones": 4421
+  },
+  {
+   "tema": 3,
+   "terminos": [
+    "precio",
+    "descuento",
+    "buen",
+    "comodas",
+    "zapatillas",
+    "esperado"
+   ],
+   "aspecto": "Precio",
+   "opiniones": 3022
+  },
+  {
+   "tema": 2,
+   "terminos": [
+    "whatsapp",
+    "amable",
+    "atencion",
+    "cliente",
+    "deficiente",
+    "comodas"
+   ],
+   "aspecto": "Atención",
+   "opiniones": 2927
+  },
+  {
+   "tema": 5,
+   "terminos": [
+    "vale",
+    "cuesta",
+    "envio",
+    "demasiado",
+    "provincia",
+    "zapatillas"
+   ],
+   "aspecto": "Precio",
+   "opiniones": 2797
+  },
+  {
+   "tema": 1,
+   "terminos": [
+    "rapido",
+    "resolvieron",
+    "consulta",
+    "envio",
+    "zapatillas",
+    "comodas"
+   ],
+   "aspecto": "Atención",
+   "opiniones": 2402
+  }
+ ],
+ "terminos_por_puntuacion": {
+  "1": [
+   {
+    "termino": "no",
+    "peso": 0.0992
+   },
+   {
+    "termino": "danada",
+    "peso": 0.0827
+   },
+   {
+    "termino": "llego danada",
+    "peso": 0.0827
+   },
+   {
+    "termino": "caja llego",
+    "peso": 0.0827
+   },
+   {
+    "termino": "caja",
+    "peso": 0.0827
+   },
+   {
+    "termino": "llego",
+    "peso": 0.0778
+   },
+   {
+    "termino": "courier no",
+    "peso": 0.0751
+   },
+   {
+    "termino": "courier",
+    "peso": 0.0751
+   }
+  ],
+  "2": [
+   {
+    "termino": "no",
+    "peso": 0.0895
+   },
+   {
+    "termino": "llego",
+    "peso": 0.0641
+   },
+   {
+    "termino": "danada",
+    "peso": 0.0631
+   },
+   {
+    "termino": "caja llego",
+    "peso": 0.0631
+   },
+   {
+    "termino": "llego danada",
+    "peso": 0.0631
+   },
+   {
+    "termino": "caja",
+    "peso": 0.0631
+   },
+   {
+    "termino": "pedido llego",
+    "peso": 0.0585
+   },
+   {
+    "termino": "retraso",
+    "peso": 0.0585
+   }
+  ],
+  "3": [
+   {
+    "termino": "llego",
+    "peso": 0.07
+   },
+   {
+    "termino": "envio",
+    "peso": 0.0466
+   },
+   {
+    "termino": "rapido",
+    "peso": 0.0441
+   },
+   {
+    "termino": "calidad",
+    "peso": 0.0409
+   },
+   {
+    "termino": "talla",
+    "peso": 0.0383
+   },
+   {
+    "termino": "cuesta",
+    "peso": 0.0382
+   },
+   {
+    "termino": "no",
+    "peso": 0.0362
+   },
+   {
+    "termino": "envio rapido",
+    "peso": 0.0334
+   }
+  ],
+  "4": [
+   {
+    "termino": "rapido",
+    "peso": 0.0886
+   },
+   {
+    "termino": "llego",
+    "peso": 0.0728
+   },
+   {
+    "termino": "vale cuesta",
+    "peso": 0.0663
+   },
+   {
+    "termino": "vale",
+    "peso": 0.0663
+   },
+   {
+    "termino": "cuesta",
+    "peso": 0.0633
+   },
+   {
+    "termino": "whatsapp",
+    "peso": 0.0598
+   },
+   {
+    "termino": "amable",
+    "peso": 0.0598
+   },
+   {
+    "termino": "atencion whatsapp",
+    "peso": 0.0598
+   }
+  ],
+  "5": [
+   {
+    "termino": "rapido",
+    "peso": 0.091
+   },
+   {
+    "termino": "vale",
+    "peso": 0.0741
+   },
+   {
+    "termino": "vale cuesta",
+    "peso": 0.0741
+   },
+   {
+    "termino": "cuesta",
+    "peso": 0.0706
+   },
+   {
+    "termino": "llego",
+    "peso": 0.0681
+   },
+   {
+    "termino": "resolvieron",
+    "peso": 0.0628
+   },
+   {
+    "termino": "consulta rapido",
+    "peso": 0.0628
+   },
+   {
+    "termino": "resolvieron consulta",
+    "peso": 0.0628
+   }
+  ]
+ },
+ "coocurrencias": [
+  {
+   "a": "cambio",
+   "b": "lento",
+   "veces": 298,
+   "pmi": 4.29
+  },
+  {
+   "a": "cambio",
+   "b": "proceso",
+   "veces": 298,
+   "pmi": 4.29
+  },
+  {
+   "a": "lento",
+   "b": "proceso",
+   "veces": 298,
+   "pmi": 4.29
+  },
+  {
+   "a": "cliente",
+   "b": "deficiente",
+   "veces": 310,
+   "pmi": 4.25
+  },
+  {
+   "a": "mensajes",
+   "b": "nadie",
+   "veces": 321,
+   "pmi": 4.22
+  },
+  {
+   "a": "mensajes",
+   "b": "no_respondio",
+   "veces": 321,
+   "pmi": 4.22
+  },
+  {
+   "a": "nadie",
+   "b": "no_respondio",
+   "veces": 321,
+   "pmi": 4.22
+  },
+  {
+   "a": "demasiado",
+   "b": "provincia",
+   "veces": 456,
+   "pmi": 3.87
+  },
+  {
+   "a": "indicado",
+   "b": "pequena",
+   "veces": 490,
+   "pmi": 3.79
+  },
+  {
+   "a": "indicado",
+   "b": "vino",
+   "veces": 490,
+   "pmi": 3.79
+  },
+  {
+   "a": "pequena",
+   "b": "vino",
+   "veces": 490,
+   "pmi": 3.79
+  },
+  {
+   "a": "costura",
+   "b": "descosio",
+   "veces": 501,
+   "pmi": 3.77
+  }
+ ],
+ "tendencia": {
+  "meses": [
+   "2023-01",
+   "2023-02",
+   "2023-03",
+   "2023-04",
+   "2023-05",
+   "2023-06",
+   "2023-07",
+   "2023-08",
+   "2023-09",
+   "2023-10",
+   "2023-11",
+   "2023-12",
+   "2024-01",
+   "2024-02",
+   "2024-03",
+   "2024-04",
+   "2024-05",
+   "2024-06",
+   "2024-07",
+   "2024-08",
+   "2024-09",
+   "2024-10",
+   "2024-11",
+   "2024-12",
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2025-12",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10"
+  ],
+  "negativas_pct": [
+   16.0,
+   17.7,
+   20.8,
+   24.1,
+   20.8,
+   20.9,
+   21.0,
+   21.4,
+   22.3,
+   19.9,
+   18.6,
+   21.9,
+   22.4,
+   21.8,
+   22.6,
+   21.9,
+   21.2,
+   19.7,
+   18.5,
+   22.0,
+   21.8,
+   20.0,
+   23.5,
+   19.3,
+   22.3,
+   21.8,
+   23.4,
+   19.4,
+   21.5,
+   22.8,
+   20.3,
+   23.6,
+   18.6,
+   17.7,
+   22.2,
+   21.7,
+   22.1,
+   23.0,
+   19.8,
+   19.4,
+   21.7,
+   24.4,
+   21.4,
+   18.7,
+   23.9,
+   24.9
+  ],
+  "por_aspecto": {
+   "Atención": [
+    10.2,
+    11.1,
+    11.3,
+    15.1,
+    14.1,
+    8.7,
+    10.2,
+    15.7,
+    11.4,
+    8.6,
+    16.1,
+    15.4,
+    13.3,
+    11.5,
+    17.8,
+    13.2,
+    15.0,
+    11.0,
+    12.3,
+    13.7,
+    12.4,
+    9.9,
+    15.6,
+    14.1,
+    17.6,
+    8.4,
+    8.4,
+    9.6,
+    11.0,
+    18.9,
+    11.9,
+    15.2,
+    10.7,
+    10.1,
+    12.7,
+    11.5,
+    11.0,
+    13.4,
+    12.6,
+    12.4,
+    14.2,
+    16.8,
+    14.0,
+    14.6,
+    12.7,
+    19.0
+   ],
+   "Calidad": [
+    21.2,
+    22.4,
+    30.0,
+    38.9,
+    23.1,
+    30.0,
+    27.9,
+    23.4,
+    27.1,
+    24.3,
+    24.7,
+    24.8,
+    28.6,
+    18.6,
+    32.8,
+    26.7,
+    28.1,
+    22.7,
+    24.3,
+    29.1,
+    25.4,
+    26.5,
+    30.6,
+    27.2,
+    25.8,
+    25.0,
+    35.0,
+    30.0,
+    29.3,
+    26.6,
+    28.2,
+    31.4,
+    22.1,
+    19.5,
+    31.6,
+    25.5,
+    25.0,
+    26.4,
+    18.4,
+    19.5,
+    31.1,
+    31.4,
+    24.7,
+    21.6,
+    29.1,
+    26.8
+   ],
+   "Entrega": [
+    21.4,
+    20.9,
+    24.4,
+    22.0,
+    23.3,
+    22.6,
+    27.0,
+    21.9,
+    28.6,
+    21.6,
+    17.8,
+    24.6,
+    29.7,
+    28.1,
+    22.6,
+    21.3,
+    24.7,
+    24.0,
+    19.3,
+    30.6,
+    26.3,
+    20.1,
+    23.7,
+    18.0,
+    26.3,
+    25.0,
+    26.2,
+    20.5,
+    21.4,
+    28.2,
+    23.5,
+    22.6,
+    21.6,
+    25.6,
+    22.3,
+    26.0,
+    28.8,
+    28.2,
+    22.4,
+    25.1,
+    20.1,
+    24.2,
+    25.1,
+    21.7,
+    30.4,
+    28.8
+   ],
+   "Precio": [
+    9.9,
+    12.9,
+    13.7,
+    15.5,
+    14.9,
+    13.0,
+    14.2,
+    16.9,
+    14.8,
+    15.3,
+    9.0,
+    10.4,
+    12.4,
+    8.2,
+    12.6,
+    10.7,
+    14.8,
+    14.6,
+    12.0,
+    12.8,
+    11.1,
+    12.5,
+    20.2,
+    8.3,
+    13.6,
+    11.9,
+    12.6,
+    15.5,
+    14.8,
+    11.5,
+    16.0,
+    10.9,
+    9.2,
+    8.2,
+    15.9,
+    14.1,
+    13.8,
+    10.6,
+    9.0,
+    11.4,
+    11.0,
+    17.8,
+    12.1,
+    9.0,
+    15.5,
+    17.9
+   ],
+   "Talla": [
+    22.2,
+    22.0,
+    27.0,
+    37.8,
+    26.8,
+    35.7,
+    32.0,
+    38.8,
+    37.8,
+    18.4,
+    20.5,
+    29.7,
+    32.3,
+    30.6,
+    32.1,
+    46.2,
+    23.6,
+    31.7,
+    24.4,
+    26.4,
+    22.6,
+    38.8,
+    29.1,
+    27.1,
+    33.8,
+    35.2,
+    38.6,
+    19.0,
+    32.6,
+    27.3,
+    33.3,
+    43.3,
+    16.4,
+    26.6,
+    36.2,
+    33.3,
+    34.6,
+    23.5,
+    38.2,
+    36.1,
+    34.6,
+    34.6,
+    33.3,
+    24.3,
+    29.3,
+    24.0
+   ]
+  }
+ },
+ "reclamos_atencion": {
+  "Estado del pedido": 688,
+  "Cambio de talla": 553,
+  "Producto defectuoso": 317,
+  "Stock": 280,
+  "Facturación": 219,
+  "Cobro duplicado": 143
+ },
+ "aspecto_mas_negativo": "Entrega",
+ "ejemplos": {
+  "Positivo": "La calidad de la tela es excelente y el envío fue rápido.",
+  "Negativo": "El pedido llegó con retraso y nadie respondió mis mensajes.",
+  "Mixto": "El producto llegó rápido, pero la atención al cliente fue deficiente."
+ },
+ "version": "1.0"
+}

@@ -15,6 +15,7 @@ const Opiniones = lazy(() => import("@/pages/Opiniones"));
 const Evaluacion = lazy(() => import("@/pages/Evaluacion"));
 const Explicabilidad = lazy(() => import("@/pages/Explicabilidad"));
 const Monitoreo = lazy(() => import("@/pages/Monitoreo"));
+const Auditoria = lazy(() => import("@/pages/Auditoria"));
 const NoEncontrada = lazy(() => import("@/pages/NoEncontrada"));
 
 export const router = createBrowserRouter([
@@ -34,6 +35,7 @@ export const router = createBrowserRouter([
       { path: "modelos/evaluacion", element: <Evaluacion /> },
       { path: "modelos/explicabilidad", element: <Explicabilidad /> },
       { path: "modelos/monitoreo", element: <Monitoreo /> },
+      { path: "modelos/auditoria", element: <Auditoria /> },
       { path: "*", element: <NoEncontrada /> },
     ],
   },

@@ -248,3 +248,7 @@ export interface Monitoreo {
   registro: { tecnica: string; modelo: string; version: string; fecha: string; datos: string | null; huella: string | null; metrica: string; resultado: number; estado: string }[];
   importancia: string[];
 }
+
+export interface FilaAuditoria { id: number; fecha: string; modelo: string; version: string; tipo: string; entrada_resumen: string; resultado_resumen: string; ms: number }
+export interface ListaAuditoria { filas: FilaAuditoria[]; total: number; ms_medio: number | null; hoy: number; modelos: string[] }
+export interface DetalleAuditoria extends FilaAuditoria { entrada: unknown; salida: unknown }

@@ -49,3 +49,11 @@ export const mesCorto = (ym: string) => {
 };
 
 export const plural = (n: number, uno: string, varios: string) => `${entero(n)}${NBSP}${n === 1 ? uno : varios}`;
+
+/** Soles para ejes de gráficos: una sola unidad por eje (S/ 90 mil, S/ 120 mil, S/ 1,2 M). */
+export function solesEje(v: number): string {
+  const a = Math.abs(v);
+  if (a >= 1_000_000) return `S/${NBSP}${numero(v / 1_000_000, 1)}${NBSP}M`;
+  if (a >= 10_000) return `S/${NBSP}${numero(v / 1000, 0)}${NBSP}mil`;
+  return soles(v);
+}

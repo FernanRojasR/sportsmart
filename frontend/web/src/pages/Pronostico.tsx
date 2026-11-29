@@ -10,7 +10,7 @@ import { EsqueletoPagina, ErrorState, MethodNote } from "@/components/Avisos";
 import { Segmentado } from "@/components/ui";
 import { Grafico } from "@/charts/Grafico";
 import { COLORS, filaTooltip } from "@/charts/theme";
-import { fecha, numero, pct, soles, solesCorto } from "@/lib/format";
+import { fecha, numero, pct, soles, solesEje } from "@/lib/format";
 import { FECHA_CORTE } from "@/lib/umbrales";
 import { useParametro } from "@/lib/useParametro";
 
@@ -92,7 +92,7 @@ function Curva({ s, horizonte, variacion }: { s: Series; horizonte: number; vari
         },
       },
       xAxis: { type: "category", boundaryGap: false, data: [...historia.map((x) => x[0] as string), ...fut.map((x) => x.fecha)], axisLabel: { formatter: (v: string) => (v.endsWith("-01") ? corto(v) : ""), interval: 0 } },
-      yAxis: { type: "value", axisLabel: { formatter: (v: number) => solesCorto(v) } },
+      yAxis: { type: "value", axisLabel: { formatter: (v: number) => solesEje(v) } },
       series: [
         { name: "Ventas reales", type: "line", showSymbol: false, data: [...historia.map((x) => x[1]), ...fut.map(() => null)], lineStyle: { width: 1.5, color: COLORS.ink500 }, itemStyle: { color: COLORS.ink500 },
           markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: COLORS.line300 }, label: { formatter: `Hoy (${fecha(FECHA_CORTE)})`, color: COLORS.ink500, position: "end" }, data: [{ xAxis: FECHA_CORTE }] } },

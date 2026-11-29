@@ -12,7 +12,7 @@ import { Cumple, SegmentBadge } from "@/components/Insignias";
 import { Tarjeta, TituloTarjeta } from "@/components/ui";
 import { Grafico } from "@/charts/Grafico";
 import { COLORS, SEGMENTO_COLOR, filaTooltip } from "@/charts/theme";
-import { entero, fecha, mes, mesCorto, numero, pct, soles, solesCorto } from "@/lib/format";
+import { entero, fecha, mes, mesCorto, numero, pct, soles, solesCorto, solesEje } from "@/lib/format";
 import { FECHA_CORTE } from "@/lib/umbrales";
 import { anclaTecnica, resultadoTecnica } from "@/lib/tecnicas";
 import { cn } from "@/lib/cn";
@@ -109,7 +109,7 @@ function VentasPronostico({ d, className }: { d: Resumen; className?: string }) 
         },
       },
       xAxis: { type: "category", data: meses, boundaryGap: false, axisLabel: { formatter: (v: string) => (v.endsWith("-01") ? v.slice(0, 4) : ""), interval: 0 } },
-      yAxis: { type: "value", axisLabel: { formatter: (v: number) => solesCorto(v) } },
+      yAxis: { type: "value", axisLabel: { formatter: (v: number) => solesEje(v) } },
       series: [
         { name: "Ventas reales", type: "line", data: [...hist.map((h) => h.ventas), ...fut.map(() => null)], showSymbol: false, lineStyle: { width: 1.5, color: COLORS.ink500 }, itemStyle: { color: COLORS.ink500 },
           markLine: { silent: true, symbol: "none", lineStyle: { type: "dashed", color: COLORS.line300 }, label: { formatter: `Hoy (${fecha(FECHA_CORTE)})`, color: COLORS.ink500, fontSize: 12, position: "end" }, data: [{ xAxis: ultimo.mes }] } },

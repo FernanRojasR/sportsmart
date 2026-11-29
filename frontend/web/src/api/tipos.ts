@@ -142,3 +142,16 @@ export interface Series {
   pronostico: { fecha: string; pronostico: number; limite_inferior: number; limite_superior: number; descuento_campania_supuesto: number }[];
   indice_mes: Record<string, number>;
 }
+
+export interface MetricasRegresion { r2: number; rmse: number; mae: number; wape_pct: number; r2_validacion?: number; parametros: Record<string, number> }
+
+export interface Regresion {
+  ventas: {
+    filas_entrenamiento: number; filas_prueba: number; meses_prueba: string[];
+    modelos: Record<string, MetricasRegresion>; mejor_modelo: string; meta_r2: number; cumple_meta: boolean;
+    total_mensual: { mes: string[]; real: number[]; prediccion: number[]; wape_pct: number };
+    por_categoria: Record<string, { r2: number; rmse: number; mae: number; wape_pct: number }>;
+    importancia_variables: Record<string, number>; importancia_bloques: Record<string, number>;
+  };
+  predicciones: { producto_id: string; mes: string; categoria: string; subcategoria: string; ventas: number; prediccion: number }[];
+}

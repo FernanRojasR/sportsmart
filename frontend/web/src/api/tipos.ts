@@ -210,3 +210,13 @@ export interface AnalisisTexto {
   id_log?: number;
   ms: number;
 }
+
+export interface Evaluacion {
+  resultados: ResultadoTecnica[];
+  bootstrap: {
+    series: { semanas: number; mape_modelo_ic95: [number, number]; mape_referencia_ic95: [number, number]; mejora_puntos_ic95: [number, number] };
+    regresion: { productos: number; r2_modelo_ic95: [number, number]; r2_referencia_ic95: [number, number]; mejora_r2_ic95: [number, number] };
+  };
+  no_alcanzadas: { analisis: string; resultado: string; referencia_meta: string; causa: string; decision: string }[];
+  respuestas: { n: string; pregunta: string; respuesta: string }[];
+}

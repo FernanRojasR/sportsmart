@@ -73,7 +73,7 @@ sportsmart/
 │   ├── 00_proyecto/         ← ✅ idea del proyecto y KPIs
 │   ├── 01_metodologia/      ← ✅ CRISP-DM y criterios de éxito
 │   ├── 02_datos/            ← ✅ diccionario de datos
-│   ├── 03_presentaciones/   ← ✅ diapositivas e informes P1 a P4 y guion de la demo
+│   ├── 03_presentaciones/   ← ✅ diapositivas e informes P1 a P4 y guion de la exposición
 │   └── 04_arquitectura/     ← ✅ arquitectura de la plataforma
 │
 ├── reports/                 ← ✅ resultados JSON, modelos/, app/ y figures/

@@ -46,38 +46,38 @@ sportsmart/
 │
 ├── notebooks/
 │   ├── 01_eda/              ← ✅ 01_eda_calidad.ipynb
-│   ├── 02_preparation/
-│   ├── 03_association/
-│   ├── 04_clustering/
-│   ├── 05_timeseries/
-│   ├── 06_graphs/
-│   ├── 07_regression/
-│   ├── 08_classification/
-│   └── 09_nlp/
+│   ├── 02_preparation/      ← ✅ 02_preparacion.ipynb, 02_caracteristicas.ipynb
+│   ├── 03_association/      ← ✅ 03_reglas_asociacion.ipynb
+│   ├── 04_clustering/       ← ✅ 04_segmentacion.ipynb
+│   ├── 05_timeseries/       ← ✅ 05_pronostico_ventas.ipynb
+│   ├── 06_graphs/           ← ✅ 06_relaciones_grafos.ipynb
+│   ├── 07_regression/       ← ✅ 07_regresion_ventas.ipynb
+│   ├── 08_classification/   ← ✅ 08_clasificacion_abandono.ipynb
+│   └── 09_nlp/              ← ✅ 09_mineria_textos.ipynb
 │
 ├── src/
 │   ├── config.py            ← rutas y parámetros comunes
 │   ├── pipeline.py          ← ejecuta todo el flujo de datos
 │   ├── data/                ← ✅ generar_dataset.py, eda_calidad.py, diccionario.py
-│   ├── features/
-│   ├── models/
-│   ├── evaluation/
-│   ├── explainability/
-│   └── monitoring/
+│   ├── features/            ← ✅ preparacion.py, variables.py, seleccion.py
+│   ├── models/              ← ✅ asociacion, clustering, series, grafos, regresion, clasificacion, textos
+│   ├── evaluation/          ← ✅ comparacion.py, graficos.py
+│   ├── explainability/      ← ✅ shap_xgb.py (SHAP y LIME)
+│   └── monitoring/          ← ✅ drift.py (PSI, desempeño y versiones)
 │
-├── backend/                 ← API FastAPI (api/, services/, models/)
-├── frontend/                ← web/ (React, aplicación final) y app.py (prototipo Streamlit)
-├── tests/                   ← ✅ test_datos.py
+├── backend/                 ← ✅ API FastAPI (api/, services/, models/) y auditoría
+├── frontend/                ← ✅ web/ (React, aplicación final) y app.py (prototipo Streamlit)
+├── tests/                   ← ✅ pruebas de datos, modelos, API y prototipo
 │
 ├── docs/
 │   ├── 00_proyecto/         ← ✅ idea del proyecto y KPIs
 │   ├── 01_metodologia/      ← ✅ CRISP-DM y criterios de éxito
 │   ├── 02_datos/            ← ✅ diccionario de datos
-│   ├── 03_presentaciones/   ← diapositivas e informes por semana
-│   └── 04_arquitectura/     ← arquitectura de la plataforma
+│   ├── 03_presentaciones/   ← ✅ diapositivas e informes P1 a P4 y guion de la demo
+│   └── 04_arquitectura/     ← ✅ arquitectura de la plataforma
 │
-├── reports/                 ← ✅ eda.json + figures/
-└── deployment/              ← Dockerfile de producción y guía de despliegue
+├── reports/                 ← ✅ resultados JSON, modelos/, app/ y figures/
+└── deployment/              ← ✅ Dockerfile de producción y guía de despliegue
 ```
 
 Cada carpeta tiene un `README.md` que explica qué va dentro.
@@ -111,7 +111,7 @@ docker compose up --build web       # aplicación web + API en http://localhost:
 | 7 | Presentación 1 | Comprensión del negocio y de los datos | ✅ |
 | 10 | Presentación 2 | Preparación y primeros modelos | ✅ (presentación conjunta con la semana 13) |
 | 13 | Presentación 3 | Modelado y evaluación | ✅ (presentación conjunta con la semana 10) |
-| 16 | Presentación 4 | Despliegue | ⏳ |
+| 16 | Presentación 4 | Clasificación, minería de textos, explicabilidad, monitoreo y despliegue | ✅ |
 
 ## 👥 Equipo
 

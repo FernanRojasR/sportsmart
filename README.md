@@ -1,13 +1,13 @@
 <div align="center">
 
-# GRUPO 1
+### GRUPO 1
 
-### Gil Sixi Alberto Luis
-### Carrascal Castro Maria Priscila
-### Villa Jara Bryan
-### Aguirre Ircash Leonardo Esteban
-### Rojas Rojas Max
-### Tarqui Soncco Nicolas
+#### Gil Sixi Alberto Luis
+#### Carrascal Castro Maria Priscila
+#### Villa Jara Bryan
+#### Aguirre Ircash Leonardo Esteban
+#### Rojas Rojas Max
+#### Tarqui Soncco Nicolas
 
 # SportSmart Perú
 

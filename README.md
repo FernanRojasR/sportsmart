@@ -37,8 +37,7 @@
 5. [Inicio rápido](#inicio-rápido)
 6. [Estructura del repositorio](#estructura-del-repositorio)
 7. [Entregables - INFORMES](#entregables)
-8. [Equipo](#equipo)
-9. [Convenciones](#convenciones)
+8. [Convenciones](#convenciones)
 
 ---
 
@@ -210,21 +209,6 @@ Cada carpeta tiene su propio `README.md` con el detalle de su contenido.
 | 7 | Presentación 1 | Comprensión del negocio y de los datos | [Informe](docs/03_presentaciones/semana07_comprension/P1_SportSmart_informe.docx) · [Diapositivas](docs/03_presentaciones/semana07_comprension/P1_SportSmart_diapositivas.pptx) | ✅ |
 | 10 y 13 | Presentaciones 2 y 3 (conjuntas) | Preparación, modelado y evaluación | [Informe](docs/03_presentaciones/semana13/P2_P3_SportSmart_informe.docx) · [Diapositivas](docs/03_presentaciones/semana13/P2_P3_SportSmart_diapositivas.pptx) | ✅ |
 | 16 | Presentación 4 · Producto final | Clasificación, minería de textos, explicabilidad, monitoreo y despliegue | [Informe](docs/03_presentaciones/semana16/P4_SportSmart_informe.pdf) · [Diapositivas](docs/03_presentaciones/semana16/P4_SportSmart_diapositivas.pdf) · [Guion](docs/03_presentaciones/semana16/P4_SportSmart_guion_exposicion.pdf) | ✅ |
-
----
-
-## Equipo
-
-| Integrante |
-|---|
-| Avila Jara, Bryan |
-| Aguirre Ircash, Leonardo Esteban |
-| Carrascal Castro, Maria Priscila |
-| Gil Sixi, Alberto Luis |
-| Rojas Rojas, Max Fernando |
-| Tarqui Soncco, Nicolás Alejandro Inti |
-
-**Curso:** Minería de Datos · **Docente:** Candela Arce David Felix · **Universidad Nacional Mayor de San Marcos**, Lima, 2026.
 
 ---
 

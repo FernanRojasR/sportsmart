@@ -36,7 +36,7 @@
 4. [Arquitectura](#arquitectura)
 5. [Inicio rápido](#inicio-rápido)
 6. [Estructura del repositorio](#estructura-del-repositorio)
-7. [Entregables](#entregables)
+7. [Entregables - INFORMES](#entregables)
 8. [Equipo](#equipo)
 9. [Convenciones](#convenciones)
 

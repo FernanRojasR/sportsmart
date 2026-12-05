@@ -1,4 +1,4 @@
-<div align="center">
+<div align="left">
 
 ### GRUPO 1
 
@@ -8,7 +8,8 @@
 #### Aguirre Ircash Leonardo Esteban
 #### Rojas Rojas Max
 #### Tarqui Soncco Nicolas
-
+</div>
+<div align="center">
 # SportSmart Perú
 
 ### Plataforma inteligente para el análisis, segmentación y predicción de clientes en el e-commerce de ropa deportiva

@@ -1,16 +1,5 @@
-<div align="left">
-
-### GRUPO 1
-
-#### Gil Sixi Alberto Luis
-#### Carrascal Castro Maria Priscila
-#### Villa Jara Bryan
-#### Aguirre Ircash Leonardo Esteban
-#### Rojas Rojas Max
-#### Tarqui Soncco Nicolas
-</div>
 <div align="center">
-    
+
 # SportSmart Perú
 
 ### Plataforma inteligente para el análisis, segmentación y predicción de clientes en el e-commerce de ropa deportiva
@@ -24,19 +13,57 @@
 ![Docker](https://img.shields.io/badge/Despliegue-Docker-2496ED?logo=docker&logoColor=white)
 ![CRISP-DM](https://img.shields.io/badge/Metodolog%C3%ADa-CRISP--DM-0F3D3E)
 
+### Grupo 1
+
+| Integrantes | |
+|---|---|
+| Aguirre Ircash, Leonardo Esteban | Gil Sixi, Alberto Luis |
+| Avila Jara, Bryan | Rojas Rojas, Max Fernando |
+| Carrascal Castro, Maria Priscila | Tarqui Soncco, Nicolás Alejandro Inti |
+
+**Docente:** Candela Arce David Felix · Lima, 2026
+
 </div>
+
+---
+
+## Documentos de la entrega final
+
+> 📌 **Producto final · Presentación 4 (semana 16).** Documentos para revisar primero:
+
+| Documento | Descripción | Archivos |
+|---|---|---|
+| **Informe final** | Informe completo en APA 7: problema, datos, metodología CRISP-DM, las 7 técnicas, resultados, explicabilidad, monitoreo, despliegue, limitaciones y conclusiones. | [PDF](docs/03_presentaciones/semana16/P4_SportSmart_informe.pdf) · [Word](docs/03_presentaciones/semana16/P4_SportSmart_informe.docx) |
+| **Diapositivas de la exposición** | Presentación final del proyecto: resultados de cada técnica, hallazgos para el negocio y demostración de la aplicación. | [PDF](docs/03_presentaciones/semana16/P4_SportSmart_diapositivas.pdf) · [PowerPoint](docs/03_presentaciones/semana16/P4_SportSmart_diapositivas.pptx) |
+| **Aplicación web** | SportSmart Analytics: 13 pantallas con las 7 técnicas, explicaciones SHAP/LIME, monitoreo y auditoría. | [Cómo ejecutarla](#inicio-rápido) · [Despliegue](deployment/README.md) |
+
+### Entregas anteriores
+
+| Semana | Entrega | Fases CRISP-DM | Archivos |
+|:---:|---|---|---|
+| 7 | Presentación 1 | Comprensión del negocio y de los datos | [Informe](docs/03_presentaciones/semana07_comprension/P1_SportSmart_informe.docx) · [Diapositivas](docs/03_presentaciones/semana07_comprension/P1_SportSmart_diapositivas.pptx) |
+| 10 y 13 | Presentaciones 2 y 3 (conjuntas) | Preparación, modelado y evaluación | [Informe](docs/03_presentaciones/semana13/P2_P3_SportSmart_informe.docx) · [Diapositivas](docs/03_presentaciones/semana13/P2_P3_SportSmart_diapositivas.pptx) |
+
+### Documentación de apoyo
+
+| Documento | Descripción |
+|---|---|
+| [Idea del proyecto](docs/00_proyecto/idea_proyecto.md) · [KPIs](docs/00_proyecto/kpis.md) | Problema, objetivos, alcance, cronograma e indicadores de éxito |
+| [CRISP-DM](docs/01_metodologia/crisp_dm.md) · [Evaluación comparativa](docs/01_metodologia/evaluacion_comparativa.md) | Metodología y comparación de modelos contra sus referencias |
+| [Diccionario de datos](docs/02_datos/diccionario_datos.xlsx) · [Informe de calidad](docs/02_datos/informe_calidad.md) | 92 campos de las 13 tablas y problemas de calidad detectados |
+| [Arquitectura](docs/04_arquitectura/README.md) | Componentes de la plataforma y capturas de la aplicación |
 
 ---
 
 ## Contenido
 
-1. [Resumen](#resumen)
-2. [Resultados principales](#resultados-principales)
-3. [La aplicación](#la-aplicación)
-4. [Arquitectura](#arquitectura)
-5. [Inicio rápido](#inicio-rápido)
-6. [Estructura del repositorio](#estructura-del-repositorio)
-7. [Entregables - INFORMES](#entregables)
+1. [Documentos de la entrega final](#documentos-de-la-entrega-final)
+2. [Resumen](#resumen)
+3. [Resultados principales](#resultados-principales)
+4. [La aplicación](#la-aplicación)
+5. [Arquitectura](#arquitectura)
+6. [Inicio rápido](#inicio-rápido)
+7. [Estructura del repositorio](#estructura-del-repositorio)
 8. [Convenciones](#convenciones)
 
 ---
@@ -191,7 +218,7 @@ sportsmart/
 │   ├── 00_proyecto/          ← ✅ idea del proyecto y KPIs
 │   ├── 01_metodologia/       ← ✅ CRISP-DM y criterios de éxito
 │   ├── 02_datos/             ← ✅ diccionario de datos
-│   ├── 03_presentaciones/    ← ✅ informes, diapositivas y guion (P1 a P4)
+│   ├── 03_presentaciones/    ← ✅ informes y diapositivas (P1 a P4)
 │   └── 04_arquitectura/      ← ✅ arquitectura y capturas de la aplicación
 │
 ├── reports/                  ← ✅ resultados JSON, modelos, datos de la app y figuras
@@ -199,16 +226,6 @@ sportsmart/
 ```
 
 Cada carpeta tiene su propio `README.md` con el detalle de su contenido.
-
----
-
-## Entregables
-
-| Semana | Entrega | Fases CRISP-DM | Documentos | Estado |
-|:---:|---|---|---|:---:|
-| 7 | Presentación 1 | Comprensión del negocio y de los datos | [Informe](docs/03_presentaciones/semana07_comprension/P1_SportSmart_informe.docx) · [Diapositivas](docs/03_presentaciones/semana07_comprension/P1_SportSmart_diapositivas.pptx) | ✅ |
-| 10 y 13 | Presentaciones 2 y 3 (conjuntas) | Preparación, modelado y evaluación | [Informe](docs/03_presentaciones/semana13/P2_P3_SportSmart_informe.docx) · [Diapositivas](docs/03_presentaciones/semana13/P2_P3_SportSmart_diapositivas.pptx) | ✅ |
-| 16 | Presentación 4 · Producto final | Clasificación, minería de textos, explicabilidad, monitoreo y despliegue | [Informe](docs/03_presentaciones/semana16/P4_SportSmart_informe.pdf) · [Diapositivas](docs/03_presentaciones/semana16/P4_SportSmart_diapositivas.pdf) · [Guion](docs/03_presentaciones/semana16/P4_SportSmart_guion_exposicion.pdf) | ✅ |
 
 ---
 
